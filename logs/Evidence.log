@@ -1,0 +1,13 @@
+PASS logs/payload.sha256 537
+PASS span9/KLSN.sha256 70
+PASS flipplus/S85.sha256 22
+PASS rev9/band40/Whole.sha256 5
+PASS required caps parameters
+PASS 237 table records against both runs and the input digests
+PASS 130 cross-checked middle tables
+PASS dyadic endpoint log
+PASS 443 two-slice rows, 83887 leaves, 6726625600 compared positions
+PASS review log
+PASS Manuscript upper 4062729950579663203646410616326439772147958983375883013646379012
+PASS Extreme PASS 348 260
+PASS cross-checks of evidence. Run verify.py all for the proof checks.

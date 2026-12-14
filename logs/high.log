@@ -1,0 +1,4 @@
+PASS flipplus/Scheck.py PASS 17/20 22/25 .01
+PASS span9/Kcheck.py --space PASS strict spatial endpoints, W and a
+PASS low/m10/Ncheck.py --space PASS strict spatial endpoints, W and a
+PASS span9/Lcheck.py --space PASS strict spatial endpoints, W and a

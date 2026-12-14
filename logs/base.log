@@ -1,0 +1,17 @@
+PASS prior/audit6/small/check.py PASS
+PASS prior/lead/Cap.py positive on [2/5,1] x [0,1], leaves and max depth (1927, 17)
+PASS major/ordered.py a 7/10 19/20 radius 1/10 leaves 98 minimum lower bound x 10^12 41491403
+PASS high/HighNine.py high nine passed
+PASS major/first.py caps4.json m 617/1000 31/50 w 7/10 s> 34/25 d< 7/100 initial rows 1 tail rows 3 cells 3 bounds x 10^8 69521485 69974369
+PASS prior/audit6/small/verify_bands.py PASS. All joint W,D bounds.
+PASS near9/near9mix.py Ninth moment low correlation band verified.
+PASS rev9/level.py PASS .4285
+PASS rev9/high.py PASS 14 segments, 4594 spatial leaves, 28 mean leaves.
+PASS near9/near9.py All exact ninth moment near-coordinate checks passed.
+PASS rev9/patch.py Ninth moment low correlation band verified.
+PASS near9/near9plus.py Ninth moment extension verified.
+PASS rev9/Band.py PASS 7 segments 1053 spatial leaves
+PASS nearjoint/verify9.py PASS 74 boxes 10911 spatial leaves
+PASS outskirts/DirectReplay.py 1 3350 PASS 3350 tables 4 leaves 3634 depth 12 cells (LP, empty, majority) (9, 1, 2)
+PASS nearjoint/verify55.py PASS 49 boxes 7646 spatial leaves
+PASS low/LowNineCheck.py All checks passed.

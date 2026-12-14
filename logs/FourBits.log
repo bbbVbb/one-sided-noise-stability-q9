@@ -1,0 +1,2 @@
+PASS 12870 balanced four-bit indicators; all 0 <= a <= 1; order 9; denominator 320000
+Identically zero gaps: 8 (exactly the signed coordinates)
