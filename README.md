@@ -1,10 +1,14 @@
-# One-sided noise stability through order nine
+# One-sided noise stability of balanced Boolean functions through order nine
+
+**Fangge Cui** · 15 December 2026
 
 For a balanced Boolean function on a finite uniform cube, how large can the ninth moment of its noisy conditional probability be? The comparison here bounds the moment of a **single output label**, with a quantitative gap for functions that differ from every signed coordinate.
 
-[Proof and definitions](Paper.md) · [Global minimum and constants](orbitplus/Synthesis9.md) · [Verification log](logs/isolated.log) · [File digests](SHA256SUMS)
+[Proof and definitions](Paper.md) · [Global minimum and constants](orbitplus/Synthesis9.md) · [Verification log](logs/isolated.log) · [File digests](SHA256SUMS) · [Citation](CITATION.cff)
 
 ## Result
+
+The theorem covers the one-sided moments of orders **4, 5, 6, 7, 8 and 9** as part of a single result for every real exponent from 2 to 9. This is the high-order range of the [asymmetric stability conjecture stated by Lei Yu](https://arxiv.org/html/2104.08740v1). The ninth-order estimate and the second moment give all intermediate real orders by [interpolation](Paper.md#9-the-intervening-real-powers-and-equality).
 
 Let $f:\{-1,1\}^n\to\{0,1\}$ have uniform mean $1/2$. In each coordinate the noise operator $T_\rho$ keeps the input sign with probability $(1+\rho)/2$ and flips it otherwise, independently across coordinates. Write $a=|\rho|$, $p=(1-a)/2$ and $\delta$ for the minimum probability of disagreement with a function $(1\pm x_i)/2$.
 
@@ -18,6 +22,12 @@ $$
 For $0<a<1$, only signed coordinate indicators attain the upper bound on the moment. The proof treats the ninth moment first, then uses the second moment and interpolation. The main argument is in English. Some technical appendices and check reports are in Chinese.
 
 **Status.** This is a research result submitted for public scrutiny. The mathematical derivations, finite certificates and verification code belong together. The checks are reproducible computations. The full argument has not been formalized in Lean or externally peer reviewed.
+
+## Citation
+
+Fangge Cui (2026). *One-sided noise stability of balanced Boolean functions through order nine*. [Proof notes and verification data](https://github.com/bbbVbb/one-sided-noise-stability-q9).
+
+The [eighth-order notes](prior/Paper.md) and [order 8.1 notes](Background81.md) document earlier stages of the argument. For the current theorem and the parts of those notes it uses, see [the ninth-order proof](Paper.md).
 
 ## Reproduce the checks
 

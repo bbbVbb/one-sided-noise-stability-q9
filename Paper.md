@@ -1,6 +1,8 @@
 # One-sided noise stability of balanced Boolean functions through order nine
 
-**Proof notes · 15 December 2026**
+**Fangge Cui**
+
+Proof notes · 15 December 2026
 
 We give a computer-assisted proof of a one-sided moment comparison on every finite uniform Boolean cube. The principal estimate is at order nine. It uses a derivative identity for a fixed truth table, common projections of the two coordinate slices, and a bound coupling the first absolute moment of a Rademacher sum to its fourth moment. The accompanying technical appendices and finite certificates form part of the proof.
 
@@ -28,7 +30,7 @@ $$
 $$
 For $0<a<1$, equality in $\Delta_b\ge0$ holds exactly for signed coordinate indicators. At $a=0,1$ all balanced indicators give equality. The inequality $\Delta_b\ge0$ also holds for balanced $[0,1]$-valued functions, strictly for non-indicators if $a>0$.
 
-This comparison controls the assigned output label separately. Applying it also to $1-f$ and adding gives the corresponding symmetric comparison. A bound on the sum alone permits a loss for one label to compensate for a gain for the other. The symmetric results [1,2] provide context. The proof is independent of symmetric extremal theorems.
+This theorem establishes the range $2\le b\le9$ of Yu's asymmetric stability conjecture [4, Conjecture 1.3] [5, Conjecture 1]. It controls the assigned output label separately. Applying it also to $1-f$ and adding gives the corresponding symmetric comparison. A bound on the sum alone permits a loss for one label to compensate for a gain for the other. The symmetric results [1,2] provide context. The proof is independent of symmetric extremal theorems.
 
 All terminating decimals are rational constants. Sections 2–8 prove the ninth moment and Section 9 gives interpolation. The article specifies the mathematical reductions and the dependencies of each computation. The technical files named below give the remaining formulas, bounds and proofs of the verification procedures. No monotonicity or self-duality hypothesis is imposed.
 
@@ -307,6 +309,8 @@ For that majority at flip probability $.2506497395$, the comparison at the displ
 
 [2] J. Chen, S. Watanabe and L. Yu. *Symmetric noise stability on the hypercube, order 1/2.* [arXiv:2612.13118](https://arxiv.org/abs/2612.13118).
 
-[3] L. Yu. *Noise stability on the hypercube, order 7/8.* [arXiv:2611.00868](https://arxiv.org/abs/2611.00868). See also [the two-contact argument in the author's manuscript](https://github.com/lei-yu/NoiseStability/blob/aed27057023be33200b1131b08b3fc2e7fa6afa2/NoiseStability_Half.tex#L3471-L3542).
+[3] L. Yu. *Noise stability on the hypercube, order 7/8.* [arXiv:2611.00868](https://arxiv.org/abs/2611.00868). See also the two-contact argument in [*Noise stability on the hypercube, order 1/2*](https://lei-yu.github.io/NoiseStability_Half.pdf).
 
 [4] L. Yu. *Local optimality of dictator functions with applications to Courtade–Kumar and Li–Médard conjectures.* [arXiv:2410.10147](https://arxiv.org/abs/2410.10147).
+
+[5] L. Yu. *On the Φ-stability and related conjectures.* [arXiv:2104.08740v1](https://arxiv.org/html/2104.08740v1).

@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite the proof notes when using this result or the verification data."
+title: "One-sided noise stability of balanced Boolean functions through order nine"
+authors:
+  - family-names: "Cui"
+    given-names: "Fangge"
+repository-code: "https://github.com/bbbVbb/one-sided-noise-stability-q9"
+date-released: "2026-12-15"
+preferred-citation:
+  type: unpublished
+  title: "One-sided noise stability of balanced Boolean functions through order nine"
+  authors:
+    - family-names: "Cui"
+      given-names: "Fangge"
+  year: 2026
+  month: 12
+  notes: "Proof notes and verification data"
+  url: "https://github.com/bbbVbb/one-sided-noise-stability-q9/blob/main/Paper.md"
