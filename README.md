@@ -2,9 +2,17 @@
 
 **Fangge Cui** · 15 December 2026
 
+**Revised preprint · v1.1.0**
+
+[Read the paper (PDF)](manuscript/OrderNine.pdf) · [Download the verification archive](https://raw.githubusercontent.com/bbbVbb/one-sided-noise-stability-q9/main/manuscript/OrderNine-verification.zip) · [LaTeX source](manuscript/OrderNine.tex) · [Checksums](manuscript/SHA256SUMS)
+
+The paper and verification archive form a single proof. Start with the PDF and the archive's top-level `README.md`. The archive contains the technical appendices, certificates, programs, and corrections to the earlier notes. For the revised checks, extract the archive and run the instructions there. The original proof notes and calculation tree below are preserved for comparison.
+
+Fangge Cui selected the project, directed the research and coordinated the AI agents. The agents developed the mathematical arguments, implemented the computational checks, carried out internal reviews, and drafted and revised the manuscript.
+
 For a balanced Boolean function on a finite uniform cube, how large can the ninth moment of its noisy conditional probability be? The comparison here bounds the moment of a **single output label**, with a quantitative gap for functions that differ from every signed coordinate.
 
-[Proof and definitions](Paper.md) · [Global minimum and constants](orbitplus/Synthesis9.md) · [Verification log](logs/isolated.log) · [File digests](SHA256SUMS) · [Citation](CITATION.cff)
+[Earlier proof notes](Paper.md) · [Global minimum and constants](orbitplus/Synthesis9.md) · [Verification log](logs/isolated.log) · [File digests](SHA256SUMS) · [Citation](CITATION.cff)
 
 ## Result
 

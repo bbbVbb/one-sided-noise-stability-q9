@@ -1,0 +1,2046 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,xcolor}
+\definecolor{ink}{HTML}{143645}
+\definecolor{sea}{HTML}{00605D}
+\definecolor{muted}{HTML}{425A66}
+\definecolor{hairline}{HTML}{ABBDC4}
+\usepackage[colorlinks=true,citecolor=sea,urlcolor=sea,linkcolor=sea,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={One-sided noise stability of balanced Boolean functions through order nine},pdfauthor={Fangge Cui},pdfsubject={Quantitative stability of signed coordinates on the Boolean cube},pdfkeywords={asymmetric stability, Boolean functions, noise stability, Fourier analysis, computer-assisted proof}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\appfile}[1]{{\small\sffamily\color{sea}\detokenize{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{2.3em}
+\setlength{\parindent}{1.22em}
+\setlength{\parskip}{1.7pt plus .4pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-3.2ex plus -.5ex minus -.2ex}{1.3ex plus .2ex}{\color{ink}\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-2.6ex plus -.5ex minus -.2ex}{.95ex plus .2ex}{\color{ink}\normalsize\bfseries}}
+\renewcommand\paragraph{\@startsection{paragraph}{4}{0pt}{1.7ex plus .3ex minus .2ex}{-.75em}{\normalfont\normalsize\bfseries}}
+\def\ps@review{\def\@oddhead{\vbox{\hbox to \textwidth{\sffamily\fontsize{8.4}{10}\selectfont\color{muted}\bfseries FANGGE CUI\hfil\mdseries ONE-SIDED NOISE STABILITY THROUGH ORDER NINE}\vskip 4pt\color{hairline}\hrule height .5pt}}\let\@evenhead\@oddhead
+\def\@oddfoot{\vbox{\color{hairline}\hrule height .5pt\vskip 5pt\hbox to \textwidth{\sffamily\fontsize{8.4}{10}\selectfont\color{muted}REVISED MANUSCRIPT\enspace / \enspace 15 DECEMBER 2026\hfil\thepage\enspace / \enspace\pageref*{lastpage}}}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{review}
+\begin{document}
+\begin{center}
+{\color{ink}\fontsize{21.7}{25.4}\selectfont\bfseries
+One-sided noise stability of balanced\\[2pt] Boolean functions through order nine\par}
+\vspace{12pt}
+{\large\bfseries Fangge Cui}\par
+{\small Independent Researcher \enspace $\cdot$ \enspace 15 December 2026}
+\end{center}
+\vspace{4pt}
+\begin{quotation}
+\small\noindent\textbf{Abstract.}
+For every balanced Boolean indicator on a finite uniform cube and every noise correlation, we give a computer-assisted proof that signed coordinate indicators maximize the one-sided moment of each real order from two to nine. We bound the deficit below by a dimension-independent multiple of the distance to the nearest signed coordinate, with an explicit factor that vanishes at the noise endpoints. At order nine we minimize the deficit in the correlation parameter for a fixed function. The derivative identity at interior minima connects local gradient bounds to Fourier estimates. We retain a shared first projection across two coordinate slices and couple the first absolute and fourth moments of a Rademacher sum. A two-contact majorant carries the endpoint bounds to all intermediate real powers.
+\end{quotation}
+\noindent{\small\color{muted}The technical appendices and the numerical certificates form part of the proof. Section~\ref{sec:10} identifies the data, the verification commands and the checks that require analytic justification.}
+
+\section{The one-sided comparison}\label{sec:1}
+
+Conditional on one uniformly random binary word, nine observers receive independent noisy copies through the same channel. Each uses the same balanced rule to return a bit. They want to maximize the probability that \emph{all nine return one}. Reading the same coordinate, with the same choice of sign, is optimal. The bound below also quantifies how much any other balanced rule loses.
+
+Let \(X\) be uniform on \(\Omega_n=\{-1,1\}^n\), \(n\ge1\). Given \(X\), independently keep each sign with probability \((1+\rho)/2\) and reverse it otherwise to obtain \(Y\). The noise operator is
+\[
+ (T_\rho f)(x)=\mathbb E[f(Y)\mid X=x],\qquad -1\le \rho\le 1 .
+\]
+Write \(a=|\rho|\), \(p=(1-a)/2\), \(q=1-p\), \(r=a^2\), and \(s=1-r\). The identity \(T_{-a}f(x)=T_af(-x)\) allows us to work at \(a\ge0\). For a balanced indicator \(f:\Omega_n\to\{0,1\}\), meaning \(\mathbb E f=1/2\), define
+\begin{equation}\label{eq:deficit}
+ U=T_af,\qquad M_b(a)=\frac{p^b+q^b}{2},\qquad
+ \Delta_b(f,a)=M_b(a)-\mathbb E U^b .
+\end{equation}
+For a positive integer \(b\), conditional independence identifies the moment with the probability that all \(b\) observers return one. A signed coordinate indicator \(d_i^\sigma(x)=(1+\sigma x_i)/2\), with \(\sigma=\pm1\), attains \(M_b(a)\) since its posterior law is the equal mixture of the point masses at \(p\) and \(q\). Put
+\[
+ \delta(f)=\min_{1\le i\le n,\,\sigma=\pm1}\Pr\{f(X)\ne d_i^\sigma(X)\}.
+\]
+
+\begin{theorem}[One-sided stability]\label{thm:main}
+For every balanced indicator on every finite cube of positive dimension, every \(-1\le\rho\le1\) and every real \(2\le b\le9\),
+\begin{equation}\label{eq:main}
+ \Delta_b(f,|\rho|)\ \ge\ \frac{\delta(f)\,\rho^2(1-\rho^2)}{320000}.
+\end{equation}
+For \(0<|\rho|<1\) the maximum of the moment is attained precisely by signed coordinate indicators. At \(\rho=0\) and \(|\rho|=1\) all balanced indicators attain it.
+\end{theorem}
+
+The ordinary comparison \(\Delta_b\ge0\) extends to balanced functions with values in \([0,1]\). It is strict for non-indicators when \(a>0\). Section~\ref{sec:9} proves this extension separately.
+
+\subsection{Why a single label matters}
+
+Applying the theorem to \(f\) and its complement gives
+\(\mathbb E[U^b+(1-U)^b]\le 2M_b(a)\). At integer orders this bounds the total probability of unanimity. A bound on that total permits one label to contribute more than its share.
+
+Here is an example showing what is lost if one retains only moment comparisons. Set \(p=1/16\) and let \(Z\) take values \(7/32,31/32\) with probabilities \(5/8,3/8\), respectively. Then \(\mathbb E Z=1/2\). Write \(F_b(V)=\mathbb E V^b-M_b(7/8)\). Direct evaluation gives
+\[
+\begin{array}{cc|rr}
+ b & H_b & H_b F_b(Z) & H_b F_b(1-Z)\\ \hline
+ 8 & 2^{40}&-8212258087&-232682568487\\
+ 9 & 2^{42} & 9172941375 & -932164276155
+\end{array}
+\]
+Both eighth-moment comparisons and the symmetric ninth-moment comparison hold, yet \(F_9(Z)>0\). This is an example about distributions only. It cannot be the law of \(T_{7/8} f\). Indeed, the values \(u,v\) of \(T_a f\) at adjacent vertices are mixtures \(qA+pB,pA+qB\) of the two conditional slice means \(A,B\in[0,1]\). They satisfy
+\[
+ |u-v|\le a\min\{u+v,\,2-u-v\}.
+\]
+For the two values of \(Z\), the left side exceeds \(a(2-u-v)\) by \(5/128\). A nonconstant two-valued function on a connected cube has an edge joining its two values. This obstruction illustrates why the proof keeps information about the underlying function.
+
+\subsection{Relation to earlier results}
+
+Mossel and O'Donnell \cite{mo} studied agreement under independent noise. Their first open problem restricts the admissible protocols to antisymmetric ones. Yu formulated separate one-sided and symmetric comparisons on the balanced cube \cite[Conjectures~1 and~2]{yuPhi}, later restated in \cite[Conjectures~1.3 and~1.4]{yuLocal}. We write \(b\) for the exponent to reserve \(q\) for the probability \(1-p\).
+
+Yu proved the one-sided bound on \([2,3]\) \cite[Theorem~2]{yuPhi}. The interval \((1,2)\) is treated in \cite{yuFrac}. On the symmetric side, see \cite{chen,jmw}. We use no symmetric extremal theorem. The comparison here concerns the high-order part of the one-sided conjecture. The proof develops the antipodal moment method of \cite{cui7}. Its ninth-order estimate uses no seventh- or eighth-order comparison as a hypothesis.
+
+\subsection{Notation and the proof strategy}
+
+Let \(g=2f-1\) and \(h=T_ag\), so \(U=(1+h)/2\). For \(A\subseteq\{1,\ldots,n\}\) write \(\chi_A=\prod_{i\in A}X_i\). The Walsh characters form an orthonormal basis for the uniform probability measure. Write \(g_d=\sum_{|A|=d}\widehat g(A)\chi_A\), where \(\widehat g(A)=\mathbb E[g\chi_A]\). Set
+\[
+ \mu_d=\|g_d\|_2^2,\quad c_i=\widehat g(\{i\}),\quad
+ L=g_1=\sum_i c_i X_i,\quad w=\mu_1,\quad m=\max_i|c_i|.
+\]
+We have \(g_0=0\), \(\sum_{d\ge1}\mu_d=1\) and \(h=\sum_{d\ge1}a^dg_d\). Also \(\Pr(f\ne d_i^\sigma)=(1-\sigma c_i)/2\), hence \(\delta=(1-m)/2\). A level above the ambient dimension is always zero.
+
+The main difficulty is to couple the distribution of \(h\) to its derivatives and to the Fourier mass of \(g\). We first minimize one polynomial in \(a\) while keeping \(g\) fixed. The resulting derivative constraint supplements the moment identities at antipodal inputs. When one coefficient is large, conditioning on its coordinate produces two slices that share a linear projection. For small coefficients we use a common Gram matrix on each Fourier level and a joint estimate for \(\mathbb E|L|\) and \(\mathbb EL^4\). Finally a two-contact interpolation transfers the weaker of the second- and ninth-order deficit bounds to every intermediate real power.
+
+\section{Reducing the ninth moment to stationary points}\label{sec:2}
+
+All terminating decimals in the inequalities denote exact rational numbers. Fix a single truth table throughout this section. Put
+\begin{equation}\label{eq:D}
+ D(a)=256\Delta_9(f,a)
+ =\frac{(1+a)^9+(1-a)^9}{4}-\frac12\,\mathbb E(1+h)^9 .
+\end{equation}
+This is a polynomial in \(a\) of degree at most \(9n\). The numbers \(\delta,m,w\) depend only on the truth table. In particular they remain fixed as we vary \(a\).
+
+\begin{proposition}[Three estimates for order nine]\label{prop:three}
+The following bounds hold for every balanced indicator.
+\begin{enumerate}
+\item If \(m\ge .60\), then \(\Delta_9\ge\delta rs/102400\) on \([0,1]\).
+\item If \(m\le .60\), then \(D\ge .01r\) on \([0,.28]\) and \(D\ge .05s\) on \([.99,1]\).
+\item If \(m\le .60\), then \(D(a)\ge .0001\) at each \(a\in(.28,.99)\) for which \(D'(a)=0\).
+\end{enumerate}
+\end{proposition}
+
+The proof of the proposition occupies Sections~\ref{sec:3}--\ref{sec:8}. We first deduce its consequence and give the exact division of cases.
+
+\begin{proof}[Deduction of Theorem~\ref{thm:main} at order nine]
+The first bound is stronger than \eqref{eq:main} in its range. Assume \(m\le .60\). On the closed interval \([.28,.99]\), choose a minimizer \(a_*\) of \(D\). The two endpoint values are at least
+\[
+ .01(.28)^2=.000784,\qquad .05(1-.99^2)=.000995 .
+\]
+At any other minimizer, \(D'(a_*)=0\). This remains true if the minimizer lies on a face where the certificate changes, because \(D\) is the same polynomial on both sides of the face. The last part of the proposition therefore gives \(D\ge .0001\) on the entire interval. Since \(\delta\le1/2\) and \(rs\le1/4\),
+\[
+ \Delta_9\ge\frac{1}{2560000}\ge\frac{\delta rs}{320000}.
+\]
+On each of the two remaining intervals the second part of the proposition implies the required bound \(D\ge .0008\delta rs\), with equality allowed at the noise endpoints.
+\end{proof}
+
+\subsection{The parameter cover}
+
+Section~\ref{sec:3} treats the two ends and the large-coefficient case. It also supplies the necessary upper bounds on \(w\). Section~\ref{sec:4} handles the stationary estimates on \([.28,.425]\) and \([.945,.99]\) for \(m\le .60\). In the remaining range, the following closed regions suffice. Entries on a common face may be used in either applicable row.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Maximum \(m\)&First-level mass \(w\)&Correlation \(a\)&Section\\
+\midrule
+\([0,.60]\)&\([0,.52]\)&\([.425,.945]\)&\ref{sec:4}\\
+\([.40,.60]\)&all admissible&\([.425,.945]\)&\ref{sec:5}\\
+\([.30,.40]\)&\(w\ge.52\)&\([.425,.945]\)&\ref{sec:5}\\
+\([0,.30]\)&\([.52,.677]\)&\([.425,.85]\)&\ref{sec:6}--\ref{sec:7}\\
+\([0,.30]\)&\([.52,.677]\)&\([.85,.945]\)&\ref{sec:8}\\
+\bottomrule
+\end{tabular}
+\end{center}
+For \(m\le .30\) the stronger bound \(w<.677\) permits us to include \(w=.677\) in the checks. For \(.30\le m\le .40\) the change of mass ceiling at \(m=.35\) is accounted for in Section~\ref{sec:5}.
+
+\subsection{How the finite proof is used}
+
+An inequality certified at stationary points is applied only after taking the minimum over the indicated full interval. In particular, neither endpoint of an individual table is assumed to be a stationary point. Several of the estimates below give a stronger statement of the form \(D(a)-\kappa D'(a)\ge b_0\) without assuming stationarity. These estimates are also useful at fixed centers on either side of a possible minimum.
+
+There is a separate issue of dimension. A table has finitely many spatial variables, but its spectral estimate must include every Walsh degree. We extend the spectrum of a finite function by zero above level \(n\). Each spectral argument controls the entire resulting sequence, either by a bound uniform in the degree or by a finite matrix and an explicit tail estimate. The implementation and the division of the computational work are described in Section~\ref{sec:10}.
+
+\section{Large coefficients and the ends of the correlation interval}\label{sec:3}
+
+\subsection{A second minimum for large coefficients}
+
+We prove $\Delta_9\ge\delta rs/102400$ for $m\ge.60$. The cases
+$\delta=0$ and $a=0,1$ follow by direct substitution. Permute and reflect coordinates
+so that $c_1=m$ and write $f_-=k$, $f_+=1-l$. Balance and
+the value of $c_1$ give $\mathbb E k=\mathbb E l=\delta$. With
+$K=T_a k$, $H=T_a l$ on the remaining coordinates, set
+\[
+ P=qK+p(1-H),\qquad Q=pK+q(1-H),\qquad M=p^9+q^9.
+\]
+The quantity $F_0=P^9+Q^9-M$ has expectation $-2\Delta_9$.
+The estimates in \appfile{near9/Near9.md} use $256F_0$, of mean $-2D$.
+
+For $\delta\le.15$ at all correlations, and for $\delta\le.20$ up to
+$a=.28$, that appendix gives
+\[
+ \Delta_9\ge \delta r/4000\quad(a\le.19),\qquad
+ D\ge\delta(1-a)/200\quad(a\ge.19).
+\]
+The first follows by expanding about the two conditional means $(1\pm am)/2$ and
+bounding the fourth-order remainder. For the second, the appendix
+majorizes $256F_0$ on the full square of $(K,H)$ for all four labels
+$(k,l)$. To see how the estimate accommodates overlap, consider the
+exponential term for $.15\le\delta\le.20$ and $.19\le a\le.28$. With
+$C=8(k-1)-10l$ and $\tau=\mathbb E kl$,
+\[
+\begin{aligned}
+ \mathbb E e^{8(K-1)-10H}&\le(\mathbb E e^{rC})^{1/r},\\
+ \mathbb E e^{rC}
+ &=\delta+(1-2\delta)e^{-8r}+\delta e^{-18r}
+   -\tau(1-e^{-8r})(1-e^{-10r}).
+\end{aligned}
+\]
+The first inequality follows by applying hypercontractivity to
+$1+C/j$ with exponents $1+(j-1)r,j$, raising to the $j$th power
+and taking $j\to\infty$. The last term can be discarded in an upper
+bound. A second ingredient, for $b=k,l$ and $V=T_a b$, is
+\[
+ \mathbb E(V^2-rbV)\le s\delta^2+r(1-a)\|b_1\|_2^2,
+\]
+since $a^d(a^d-r)\le0$ for $d\ge2$. Here $b_1$ is the first Walsh
+projection. On $[.15,.20]$ the bound $\|b_1\|_2^2<.4285\delta$
+of \appfile{rev9/Level.md} allows a stronger estimate than the
+elementary odd-mass bound $\delta/2$.
+
+It remains to treat $.15\le\delta\le.20$ above $a=.28$. With this
+improved first-level bound the two additional direct estimates are
+\[
+\begin{array}{lll}
+ a\in[.93,1] & \delta\in[.15,.20] & \Delta_9\ge\delta(1-a)/500,\\
+ a\in[.28,.32] & \delta\in[.15,.18] & \Delta_9\ge\delta(1-a)/51200 .
+\end{array}
+\]
+For the first, $\partial_K\partial_H F_0=-72pq(P^7+Q^7)\le0$ and $F_0(0,0)=0$, so
+$F_0(K,H)\le F_0(K,0)+F_0(0,H)$. The separate estimates by reverse
+hypercontractivity are in \appfile{rev9/High.md}. The second uses the
+mixed exponential above with $.4285$ relaxed to $.430$ in
+\appfile{rev9/Patch.md}.
+
+Now minimize the same polynomial $D$ for the fixed $g$ on $[.28,.93]$.
+Using $D\ge\delta(1-a)/200$ at $.28$ and the first row above at $.93$ gives
+\[
+ D(.28)\ge.0036\delta,\qquad D(.93)\ge.03584\delta .
+\]
+On the small rectangle in the second row we have
+$D\ge.005(1-a)\delta\ge.0034\delta$. Every remaining interior
+minimizer has $D'=0$ and lies in one of the closed rectangles
+\[
+ (\delta,a)\in[.15,.18]\times[.32,.93]
+ \quad\text{or}\quad [.18,.20]\times[.28,.93].
+\]
+The 74 boxes in \appfile{nearjoint/NearJoint.md} give
+$D\ge.001\ge.005\delta$ there at stationarity, by the two-slice method
+of Section~\ref{sec:5}. Thus $D\ge.0034\delta$ throughout $[.28,.93]$
+in this distance band. The target in $D$ units is
+$\delta rs/400\le.000625\delta$. Outside the minimization interval,
+and for $\delta\le.15$ everywhere, the direct estimates suffice since
+$rs\le r$ and $rs\le2(1-a)$.
+
+\subsection{Restrictions on the first level}
+
+Write $e=(g(X)+g(-X))/2$ and $o=g-e$. Then $eo=0$ and $e^2+o^2=1$.
+We first show that $m\le.72$ implies $w\le.75$. For $0<u\le\pi/2$,
+\[
+ \cos t\ge\cos u+\frac{\sin u}{2u}(u^2-t^2).
+\]
+Indeed the difference is even, has its minimum on $[0,\pi]$ at $u$
+by monotonicity of $\sin t/t$, and increases thereafter. For $m\le.5$,
+take $t=\pi(L-g)$ and $u=\pi/2$. The expectation of the cosine is
+$-\prod_i\cos(\pi c_i)\le0$, while $\mathbb E(L-g)^2=1-w$.
+
+For $.5<m\le.72$ write $g=b+X_1v$, $A=L-mX_1$,
+$V=w-m^2$, again orienting $c_1=m$. Here $b,v$ are integer valued,
+$|b|+|v|=1$ and $\mathbb E v=m$. Hence $\mathbb E b^2\le1-m$,
+$|c_i|\le1-m$ for $i>1$ and $\mathbb E Ab=V$. If $w>.75$ then
+$\mathbb E(A-b)^2\le1-m-V<(m-.5)^2$. Taking $t=2\pi(A-b)$,
+$u=2\pi(m-.5)$ gives $\prod_{i>1}\cos(2\pi c_i)>\cos u>0$.
+Negative factors must occur at least twice, each of magnitude at most
+$\cos u$. With no negative factors the product is at most
+$e^{-2\pi^2V}<.1<\cos u$ since $V>3/16$. Both cases are impossible.
+
+The five-variable majority argument in \appfile{prior/audit6/small/Maj5.md}
+and the successive refinements in \appfile{prior/audit6/small/Bands.md} give
+\[
+\begin{aligned}
+ m\le.30 &\ \Longrightarrow\ w+.20\mathbb E e^2<.677,\\
+ m\le.35 &\ \Longrightarrow\ w<.6875,\qquad
+ m\le.42\ \Longrightarrow\ w\le45/64 .
+\end{aligned}
+\]
+For each mass interval choose the scalar $A_0$ in the corresponding support inequality of the appendix. For the joint estimate one majorizes
+$A_0 oL-(A_0-1)L^2+.20\mathbf1_{\{o=0\}}$ by a constant plus a
+cosine sum for each $o=0,\pm1$. The expression being majorized has
+mean $w+.20\mathbb E e^2$ because $\mathbb E oL=w$.
+Independence reduces the mean of each cosine to a product, bounded
+in the appendix on successive intervals of $w$.
+
+\subsection{The two endpoint estimates}
+
+Both endpoint estimates hold for $m\le.72$. Set
+$B(r)=1+36r+126r^2+84r^3+9r^4$. Then
+$2D=B(r)-\mathbb E(1+h)^9$, which vanishes at $a=0,1$.
+
+\paragraph{Small correlation.}
+For $0<r\le R=.28^2$ expand $\mathbb E(1+h)^9=\sum_k P_k r^k$.
+Reflection removes all odd powers of $a$. Orthogonality gives
+\[
+ P_0=1,\qquad P_1=36w,\qquad
+ P_2=36\mu_2+252\mathbb E L^2g_2+126\mathbb E L^4.
+\]
+The terms of orders two and three in $r$ are linked. Put
+$Y=Lo-w$, $T_0=\mathbb E L^4-w^2$, $U_0=\mathbb E L^2g_2$.
+For any $\gamma\ge1$,
+\[
+ \gamma\mathbb E L^3g_3+\mathbb E Lg_2g_3
+ =\langle\gamma(L^2-w)-(e-g_2),Y\rangle-\gamma T_0-U_0 .
+\]
+Indeed $L^3,Lg_2$ have only degrees one and three, and $eo=0$.
+Since $L^2-w$ has degree two and $e-g_2$ has degrees at least four,
+the inner product is at most
+$\sqrt{(\gamma^2T_0+\|e-g_2\|_2^2)w(1-w)}$ by $\|Y\|_2^2\le w(1-w)$.
+Equations (7)--(10) of \appfile{low/LowNine.md} use
+$\gamma=1+10r(w-\min(w/3,m^2))$ to include the contribution
+$504\mathbb E L^5g_3$ from $P_4$. The two unweighted expectations on the left
+each occur in $P_3$ with coefficient $504$. Combining the terms in
+the upper bound for $\sum_{k\ge1}P_kr^{k-1}$ gives coefficients
+$252r(1-2r)$ of $U_0$ and $126r(1-4r\gamma)$ of $T_0$ outside
+the square root. Both are nonnegative since $4R(1+7.5R)<1$. The same upper
+bound for $T_0$ can therefore be used inside and outside. The remaining
+products from $k=4$ through $k=17$ are bounded by pairing equal Walsh indices across factors.
+
+For the tail, replacing every coefficient of $1+g$ by its modulus
+majorizes the absolute coefficients of the moment polynomial, since
+Walsh products have expectation zero or one. The new function has
+squared norm two. The $2$ to $9$ inequality at $1/\sqrt8$ thus gives
+$\sum_k |P_k|8^{-k}\le2^{9/2}<23$, whence
+$\sum_{k>17}|P_k|r^{k-1}\le184(8R)^{17}$. With this tail, the
+rational bounds in the same appendix give $2D/r\ge.02$ on 35,278
+accepted boxes, proving $D\ge.01r$.
+
+\paragraph{Large correlation.}
+For $.99\le a<1$ define $Z_d=\min(d-1,2)+.76\mathbf1_{\{d=4\}}$.
+The restriction in \appfile{high/HighNine.md}, Section~2, reads
+\[
+ \sum_{d\ge1}\mu_d Z_d=2-2w-\mu_2+.76\mu_4\ge z ,
+\]
+where $z>0$ depends on the interval of $m$. The fourth level enters
+because the projection of $Le$ onto degrees one and three is
+$Lg_2+(Lg_4)_3$. In particular, for $m\le M_0$ and $w\ge4M_0^2$,
+\[
+ \|Le\|_2\ge
+ \big(\sqrt{(w-4M_0^2)\mu_2}-2\sqrt{w\mu_4}\big)_+ .
+\]
+Indeed the difference of the squared norms of the degree-three and
+degree-one parts of $Lg_2$ is
+$\sum_{|S|=2}\widehat g(S)^2(w-2\sum_{i\in S}c_i^2)$ by cancellation
+of cross terms. Cauchy--Schwarz gives $\|(Lg_4)_3\|_2^2\le4w\mu_4$
+by counting the four triples in each quadruple.
+
+There is also a gain from edges across which $g$ changes sign.
+For $f_t(x)=(x-t)_+^2$ with $|t|<1$, the correction on an edge
+with $h$-values $x>y$ is
+\[
+ \frac{(x-y)^2}{4}\left(\frac{f_t'(x)+f_t'(y)}2
+   -\frac{f_t(x)-f_t(y)}{x-y}\right)
+ =\frac{(x-y)(x-t)_+(t-y)_+}{4}.
+\]
+It vanishes for $x=y$. In a direction attaining $m$, at least a
+fraction $m$ of edges cross, by the signed mean difference. On such
+an edge write $u,v$ for $h$ at
+the positive and negative ends of $g$. When $u\ge v$, the correction is
+$(1-t^2)/2$ times the product of
+\[
+ (u-v)/2,\qquad (u-t)_+/(1-t),\qquad (t-v)_+/(1+t).
+\]
+This product is at least one minus the sum of the three deficits
+from one. Replacing the last two deficits by $(1-u)/(1-t)$ and
+$(1+v)/(1+t)$ gives a lower bound valid also for $u<v$, when it
+is nonpositive. By balance, each of $1-u,1+v$, extended by zero to
+the other edges, averages at most $1-\mathbb E gh$. Thus the mean
+correction in this direction is at least
+\[
+ \tfrac12(1-t^2)m-\tfrac12(3-t^2)(1-\mathbb E gh).
+\]
+The other directions contribute nonnegatively. Sections~3--5 of the
+same appendix combine this correction with a pointwise polynomial
+inequality. Their averaged estimate and degree bounds are
+\[
+ 256-\mathbb E(1+h)^9\ge\sum_{d\ge1}\mu_d\Psi_d,\qquad
+ \frac{\Psi_d}{s}\ge L_*+\frac{Z_d}{z}(576.1-427s-L_*).
+\]
+Here $L_*<576.1-427s$ is the constant denoted by $L$ in the table, and $\Psi_d$ is the expression in (7) of \appfile{high/HighNine.md}. After degrees one to four,
+$x=-d\log r$ reduces the tail to a small-$x$ bound and polynomial tests
+on $[.15,5]$ and $[5,\infty)$. The mean loss is thus at least
+$s(576.1-427s)$. Since
+\[
+ 256-B(r)=s(576-432s+120s^2-9s^3)\le s(576-427s),
+\]
+we obtain $2D\ge.1s$, as required.
+
+\paragraph{The adjoining intervals.}
+For $m\le.60$, $w\le.75$, Section~\ref{sec:4} proves
+$D\ge.0001$ at stationary points on $[.28,.425]$ and $[.945,.99]$
+using eight and 32 tables, respectively. The unconditional estimates
+above supply the boundary values for the global minimum.
+
+\section{Whole-cube certificates and the derivative}\label{sec:4}
+
+For a fixed balanced sign $g$ and $0<a<1$ write
+\[
+ D_i h(x)=\tfrac12(h(x)-h(x^{\oplus i})),\qquad
+ \mathcal N=\sum_iD_i,\qquad j=s(\mathcal N-I)h ,
+\]
+where $x^{\oplus i}$ flips bit $i$ and $I$ is the identity. Write $h^-(x)=h(-x)$ and
+let $\langle\cdot\rangle$ average the two evaluations at $x,-x$. Denote the even
+and odd parts of $g,h,j$ by $(e,o),(y,z),(j_E,j_O)$ respectively, and set
+$u=y+z$, $v=y-z$. Define
+\[
+\begin{aligned}
+ S&=\tfrac14\big((1+a)^9+(1-a)^9-(1+u)^9-(1+v)^9\big)+7y,\\
+ X_{32}&=\langle(1+h)^8(sh+j)\rangle,\qquad
+ Y_{32}=\tfrac{as}{2}\big((1+a)^8-(1-a)^8\big).
+\end{aligned}
+\]
+The subscript in $X_{32}$ indexes a certificate row. Row indices in this
+section start at zero and refer only to the whole-cube tables.
+
+\begin{lemma}\label{lem:whole-cube}
+Let $Z$ be the sum of the other spatial rows with their multipliers.
+Suppose the same multipliers at $a$ give
+\[
+ S+Z+\lambda_{32}X_{32}\ge T_{\rm sp}=U_{\rm spec}+\eta
+ \quad\text{pointwise},\qquad
+ \mathbb E Z+\lambda_{32}Y_{32}\le U_{\rm spec}.
+\]
+Then $D(a)-\lambda_{32}(2as/9)D'(a)\ge\eta$.
+\end{lemma}
+\begin{proof}
+Balance gives $\mathbb E y=0$, hence $\mathbb E S=D$. On degree $d$,
+$\mathcal N$ acts by $d$, so $sh+j=s\mathcal Nh=as\,\partial_a h$.
+Differentiating $D$ with $g$ fixed yields
+$Y_{32}-\mathbb E X_{32}=(2as/9)D'(a)$. Subtract the spectral inequality
+from the expectation of the spatial one.
+\end{proof}
+
+Thus a stationary point satisfies $D\ge\eta$ even if the multipliers change
+across a table boundary. The spectral calculation inserts the scalar
+$Y_{32}$ at every degree, using
+$\sum_{d\ge1}\mu_d=1$. It requires no stationarity. Neither $\lambda_{32}$
+nor $U_{\rm spec}$ needs a sign, and no multiplier is differentiated.
+The four-point row $\mathrm{St}$ in Section~\ref{sec:8} already subtracts
+$Y_{32}$ inside the spatial expression. Its mean is $-(2as/9)D'$, so the
+same subtraction applies at every center. Section~\ref{sec:5} gives the
+separate normalization for slices.
+
+\subsection{The basic rows}
+
+For the diagonal tables and their adjacent-level extension let
+$l\le w\le W$, $m_-\le m\le M$. Put $G=\sum_i(D_i h)^2$,
+$B=\sqrt{sG/r}$ and $H=1-h^2-B^2$. For an ordinary row $R$ we use coefficients $Y_R(d)$ with
+$\mathbb E R\le\sum_{d\ge1}\mu_dY_R(d)$. The following rows give equality.
+Their quadratic terms are evaluated with $h_d=a^dg_d$,
+$j_d=s(d-1)a^dg_d$ and orthogonality.
+\[
+\begin{aligned}
+ 0\text{--}8&\quad 1,\ y,\ e,\ j_E,\ y^2,\ z^2,\ ey,\ oz,\ e^2,\\
+ 9\text{--}14&\quad yj_E,\ zj_O,\ ej_E,\ oj_O,\ \langle H\rangle,\quad
+             \langle2rhH+(1+r)h^3+jh^2\rangle,\\
+ 15\text{--}21&\quad L^2,\ Lo,\ Lz,\ Lj_O,\ L^2(y-re),\ j_E^2,\ j_O^2,\\
+ 33\text{--}34&\quad L^2(j_E-sy),\ L^3(z-a^3o-asL).
+\end{aligned}
+\]
+For example, row 4 gives $\mathbf 1_{d\ {\rm even}}a^{2d}$, and row 13
+gives $1-a^{2d}-sd a^{2d-2}$ since $\mathbb E G=\sum_d d a^{2d}\mu_d$.
+Writing $h=A+X_i C$ with $A,C$ independent of the input sign $X_i$
+and averaging over that sign gives
+\[
+ 2\mathbb E hG=\mathbb E h^2\mathcal Nh,\qquad
+ 3\mathbb E h^2G=\mathbb E h^3\mathcal Nh+2\sum_i\mathbb E(D_i h)^4 .
+\]
+The first proves that row 14 has mean zero. Rows 19, 33 and 34 have mean
+zero by the degree supports of $L^2,L^3$. Rows 20 and 21 have strictly
+positive multipliers for square completion. The other listed equalities
+have unrestricted multipliers.
+
+Inequality rows have nonnegative multipliers. Rows 25 and 29 have spatial
+value zero and spectral means $W-w,w-l$. Row 30 bounds $\mathbb E e^2L^2$
+by $.75-w-.43\mathbb E e^2+(M-.5)_+\exp[-4.9(l-M^2)]$. Indeed, average
+\[
+ 2oL-L^2+\cos(\pi L)/\pi+e^2(.43+L^2)\le.75 .
+\]
+For $e=0$ use $t^2+\cos(\pi t)/\pi\ge1/4$ at $t=L-o$, by minimizing
+at $|t|=1/2$. For $o=0$ use $.43+1/\pi<.75$. At most one factor of
+$\prod_i\cos(\pi c_i)$ can be negative since $|c_i|+|c_j|\le
+\mathbb E|X_i+X_j|=1$ for $i\ne j$ by sign changes. Bound that factor
+in modulus by $\pi(m-.5)$ and the others by $\exp(-4.9c_i^2)$.
+
+Row 35 uses $\mathbb E L^4=3w^2-2\sum_i c_i^4\le
+3((l+W)w-lW)-2m_-^4$. In row 37 the second edge identity gives
+\[
+ \mathbb E[3rh^2H-3rh^2+(1+2r)h^4+jh^3-sr^2 L^4]\le-3sr^2 w^2
+\]
+by $\mathbb E(D_i h)^4\ge a^4c_i^4$. Use the midpoint tangent to $w^2$
+here. From row 38 use
+$2\tau\mathbb E(L^4-oL^3)=-2\tau\mathbb E[g_3(L^3)_3]\le
+\mu_3+\tau^2\|(L^3)_3\|_2^2$. The squared norm equals
+$6(w^3-3w\sum_i c_i^4+2\sum_i c_i^6)$ by summing over distinct triples.
+To obtain the spatial coefficient used in the tables, put
+\(V=3l-2M^2\), \(Q=(l+W)/2\), and \(S_j=\sum_i |c_i|^j\).
+Since \(S_6\le M^2S_4\), we have
+\[
+ \|(L^3)_3\|_2^2\le 6w^3-6V S_4
+       =6w^3-9Vw^2+3V\,\mathbb E L^4.
+\]
+Thus the actual spatial row and spectral mean bound are
+\begin{equation}\label{eq:cubicrow}
+\begin{aligned}
+ X_\tau&=(2\tau-3V\tau^2)L^4-2\tau oL^3,\\
+ \mathbb E X_\tau&\le\mu_3+\tau^2\big[
+ Q^2(6Q-9V)+18Q(Q-V)(w-Q)\\
+ &\hspace{41mm} +(18W-9V)_+(W-l)^2/4\big].
+\end{aligned}
+\end{equation}
+The last term bounds the error of the midpoint tangent because half
+the second derivative of \(6w^3-9Vw^2\) is \(18w-9V\). This estimate
+also holds when \(V<0\).
+
+Rows 22, 23, 26--28 and 31 are inactive in these two families. The base
+coefficients are in \appfile{Background81.md}, Sections 5--6, using only
+the ninth power and divisor nine. Sections~\ref{sec:6}--\ref{sec:7}
+change the treatment of rows 23 and 35.
+
+For rows 24 and 36 let $F=\sum_i c_iX_iD_i h$ and $K=a\sqrt{W/s}$.
+Then $\mathbb E F=aw$, $F\le KB$. Pairing
+$\mathcal N(Lh)-L\mathcal Nh=Lh-2F$ with $h,h^-$ gives respectively
+$\mathbb E hF=\mathbb E Lyz$ and $s\mathbb E h^-F=\mathbb E L(yj_O-zj_E)$.
+Thus the rows and their mean upper bounds are
+\[
+\begin{aligned}
+ &Lyz-K\langle(1+h)B\rangle &&\longmapsto -aw,\\
+ &L(yj_O-zj_E)-sK\langle(1+h^-)B\rangle &&\longmapsto -asw .
+\end{aligned}
+\]
+The second weight uses the opposite posterior and the local gradient.
+
+For a cut $|c|<1$ let $\nu=1$ for $c\ge0$ and $-1$ otherwise. Set
+$\phi(t)=\nu(\nu(t-c))_+^2/(1-|c|)^2$. Since $\phi'$ is convex, the
+secant slope on each edge is at most the average of its endpoint
+derivatives. Multiply by $(D_i h)^2$, average and sum to get
+$\mathbb E\phi(h)\mathcal Nh\le\mathbb E\phi'(h)G$ by self-adjointness
+and $D_i^2=D_i$. Hence the hinge row
+$\langle(sh+j)\phi(h)-rB^2\phi'(h)\rangle$ has mean at most zero.
+
+\subsection{The spatial test}
+
+Orient each pair so that $e\in\{-1,0,1\}$ and $o=1-e^2$. For $e=0$
+both orders of $u,v$ must be checked. For $e=\pm1$ we may exchange the
+two points and their gradients while reversing $L,z,j_O$. All rows are
+then unchanged. We allow $u,v\in[-1,1]$ and unrestricted real $L,j_E,j_O$.
+
+At either point the orthonormal residuals $(Y_i-ax_i)/\sqrt{s}$ of the
+conditional input have coefficients $\sqrt{s}\,x_iD_i h(x)/a$ against
+$g(Y)$. Thus $B^2$ is the conditional first-level mass. With $t=|h|$,
+$x_0=1-t$, we have $B^2\le C_i$ for each applicable $i$.
+\[
+\begin{aligned}
+ C_0&=1-t^2,&
+ C_1&=C_0-\frac{1-a}{1+a}(1+t)(a-t),\\
+ C_2&=\frac{4a x_0^2\log(2/x_0)}{s\log((1+a)/(1-a))},&
+ C_3&=C_0-\frac{a+3/4}{1-a}(1-t)(t-a)\quad(a\ge.4).
+\end{aligned}
+\]
+Bessel's inequality gives $C_0$. For $C_1$ see \appfile{prior/Seventh/biased_cap.md}.
+The entropy estimate in \appfile{prior/Seventh/joint7_newrows.md} gives
+$C_2$, with value zero at $x_0=0$. The bound $C_3$ from
+\appfile{prior/lead/Cap.md} is used only on blocks with $a\ge.4$ throughout.
+
+Split at zero and the active cuts. To upper bound a gradient cost at a
+Bernstein control, choose one cap $C$ valid on the full block and use
+$z_0B^2+n_0 B\le(z_0+q_0)C+n_0^2/(4q_0)$ for $q_0>0$, $z_0+q_0\ge0$.
+Take the upper chord of the convex factor $K$ before multiplying by $s$
+in row 36. At fixed $B$ the dependence of this cost on the opposite
+posterior is affine, so its two endpoint bounds interpolate.
+After multiplying by the nonnegative basis functions, the verifier
+completes squares in $j_E,j_O$ at each tensor control of degrees $(8,9,9)$
+in $(a,u,v)$ and tests a quartic on the full real $L$ axis.
+See \appfile{center/Spatial.md} for the chords and directed arithmetic.
+
+The rounding allowance also covers the seven extra rows below.
+In \texttt{AdjacentSpace.py}, counting the common term and both endpoint
+contributions gives at most $(12,7,3,3,1)$ units of possible gain in
+ascending powers of $L$, in units of $\epsilon=10^{-13}$.
+For example, the linear term has one common rounding and three per
+endpoint from $Lz$, $Lyz$ and the two added products $Loy,Lez$, with
+$Lz,Lyz$ grouped. Each coefficient of the linear terms in $j_E,j_O$
+has at most three units of error. Reducing each quadratic coefficient
+by at least $\epsilon$ while keeping it positive absorbs its linear error
+at cost at most
+$\tfrac94\epsilon(1+|L|+L^2)^2\le\tfrac{81}4\epsilon(1+L^4)$
+by square completion. Thus $67\epsilon(1+L^4)$ suffices for both squares
+and the ordinary terms together. The diagonal and adjacent verifiers
+deduct $200$ and $500$ units times $1+L^4$, respectively.
+
+\subsection{Adjacent degrees and the infinite tail}
+
+The diagonal tables use $\tau=.2,.4$ and start the hinges at 40. The
+adjacent tables add $.6,.85,1,1.25,1.5,2$ and insert seven signed rows
+46--52 before the hinges. Use $n$ here as a degree index.
+For the edge $n,n+1$, let $d_e,d_o$ be its
+even and odd degrees, $T_i=a^{d_i}$, $J_i=s(d_i-1)T_i$ for $i=e,o$. Put
+\[
+\begin{aligned}
+ \mathbf h_n&=(T_e,T_o,J_e,J_o,T_eT_o,J_eT_o,T_eJ_o),\\
+ X_*&=L(oy,ez,oj_E,ej_O,yz,zj_E,yj_O)-eL^2\mathbf h_1 .
+\end{aligned}
+\]
+With $b_n=\mathbb E Lg_ng_{n+1}$ we have
+$\mathbb E X_*=\sum_{n\ge2}\mathbf h_n b_n$. Indeed $L$ changes degree by one
+and $b_1=\mathbb E L^2g_2=\mathbb E eL^2$ cancels exactly. By Cauchy--Schwarz
+on the $n+1$ summands in each raising coefficient,
+$|b_n|\le\sqrt{(n+1)W\mu_n\mu_{n+1}}$. For multipliers $\alpha$ of these
+rows, augment the spectral diagonal by off-diagonal entries
+$(\alpha\cdot \mathbf h_n)\sqrt{(n+1)W}/2$ for $n\ge2$ and zero at $n=1$.
+Choose the signs of $\sqrt{\mu_n}$ successively to make each edge
+contribution nonnegative. The resulting unit vector gives a quadratic
+form dominating the required sum. Thus it suffices to bound this form
+by $U_{\rm spec}$ on all finitely supported unit vectors. Section~\ref{sec:6}
+retains more of the common Gram matrix.
+
+For $k=d-1\ge3$ the diagonal has the form
+\[
+ C+(A_0+kA_1)a^{k+1}+(B_0+kB_1+k^2B_2)a^{2k}
+\]
+with polynomial coefficients for each parity. Likewise $\alpha\cdot \mathbf h_n$
+is a sum of $a^n,a^{2n}$ times coefficients affine in $n$ for fixed parity.
+Keep degrees $1,\ldots,N$ and both parity limits $C$. For upper correlation
+$\bar a$ choose $N\ge4$ with $(N+1)^2\bar a\le N^2$ in the adjacent case.
+Then $n^i\bar a^n$ decreases weakly from $N$ for $0\le i\le2$. Bounding
+polynomials by the sum of the absolute values of their coefficients
+in the normalized parameter
+and $\sqrt{(n+1)W}$ by $n+1$ controls every omitted edge starting at
+$n=N$, including the link to degree $N+1$. For diagonals alone
+$(N+1)\bar a\le N$ suffices. The maximal diagonal error plus the maximal
+error in the doubled off-diagonal bounds the total error, including
+finite power truncation, since $\sum_n|\xi_n\xi_{n+1}|\le1$ for unit $\xi$.
+For finite powers $a^j$ the local power coefficients are nonnegative.
+If $P_j$ retains any truncated, downward rounded list of these coefficients,
+then $0\le a^j-P_j(\theta)\le\bar a^j-P_j(1)$ for the normalized
+parameter $0\le\theta\le1$. Multiply this error by the coefficient norm of
+the signed factor. The resulting finite matrix is a convex combination of Bernstein
+control matrices. To check $u_0 I-M\succeq0$ for each such $M$, round
+its diagonal and squared off-diagonal entries up. In Schur elimination
+round each quotient up, requiring strictly positive pivot lower bounds
+until the final one, which may be zero. The diagonal version also permits
+same-parity blocks with second derivative bounds. See
+\appfile{spectrum/Spectrum.md} and \appfile{spectrum/Adjacent.md}.
+
+\subsection{The four applications}
+
+For $m\le.60$, the following closed ranges use the indicated tables.
+\begin{center}\small
+\begin{tabular}{@{}lccrl@{}}
+\toprule
+$a$ & Max.\ $w$ & $\eta$ & Tables & Directory\\
+\midrule
+$[.28,.425]$  & $.75$ & $.0001$ & 8 & \texttt{outskirts/tables}\\
+$[.945,.99]$  & $.75$ & $.0001$ & 32 & \texttt{lead/skytables}\\
+$[.425,.685]$ & $.52$ & $.0001$ & 14 & \texttt{lead/skytables}\\
+$[.68,.945]$  & $.52$ & $.001$ & 53 & \texttt{high/joint/tables4400}, \texttt{tables5200}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first three use \appfile{spectrum/primary.py} and
+\appfile{center/Spatial.py}. The last uses \appfile{spectrum/adjacent.py}
+and \appfile{lead/AdjacentSpace.py}, with the coefficient changes of
+\appfile{high/joint/Adjacent.md}. The tasks \texttt{ends} and \texttt{small}
+of \appfile{verify.py} check containment of each closed grid cell in a
+table (respectively $24,80,26,126$ cells). Parameter endpoints and cuts
+use units $10^{-4}$ and $10^{-3}$, respectively. Multipliers interpolate
+affinely in $a$ between the two integer
+vectors scaled by $10^{-9}$. Round the spectral bound up to a multiple
+of $10^{-12}$ before adding $\eta$. Lemma~\ref{lem:whole-cube} gives
+$D\ge\eta$ at every stationary point in these ranges.
+
+\section{Two slices and a shared projection}\label{sec:5}
+
+Condition on a coordinate attaining $m$. The two restrictions
+need not be ordered. We test both against the first projection of their
+average in sign units.
+
+\subsection{A normalized test at a stationary point}
+
+After a signed permutation let $c_1=m$. Write $f_-=k$, $f_+=1-l$.
+Balance and the difference of the two means give $\mathbb E k=\mathbb E l
+=d:=\delta$. With $K=T_a k$, $H=T_a l$ on the remaining cube, put
+\[
+ P=qK+p(1-H),\qquad Q=pK+q(1-H),\qquad
+ M=p^9+q^9,\qquad S_2=P^9+Q^9.
+\]
+Averaging over the first observed sign gives $D=128(M-\mathbb E S_2)$.
+Normalizing $F_0$ of Section~\ref{sec:3} gives
+$F_{\rm sl}=F_0/M=S_2/M-1$ and $D=-128M\mathbb E F_{\rm sl}$.
+Its derivative row (index 66, counting from zero) is
+\[
+ W_{\rm der}=\frac{a}{9M}(S_2'-M'),\qquad
+ \mathbb E W_{\rm der}=-\frac{aD'}{1152M}.
+\]
+Both mixing weights and both noisy slices vary with $a$. The factor
+$1/M$ stays outside the derivative. Using $aF_{\rm sl}'/9$ would add
+$-aM'F_{\rm sl}/(9M)$ to this row, with no reason for its mean to vanish when $D'=0$.
+
+For $(b,x)=(k,K)$ or $(l,H)$ set $J_x=(\mathcal N-I)x+d_0$ on the
+remaining cube. The table fixes an anchor $d_0$ throughout a box. Thus
+$a x'=x-d_0+J_x$, $\mathbb E J_x=d_0-d$, and $(J_x)_j=(j-1)a^jb_j$
+for $j\ge1$. In particular $a(1-H)'=(1-H)-(1-d_0)-J_H$.
+For example, if $N_K,N_H$ multiply $J_K,J_H$ in the derivative
+contribution, the anchor terms are $-d_0N_K+(1-d_0)N_H$.
+
+Let $\lambda$ multiply row 66 and let $Z_{\rm sl}$ be the sum of the other weighted rows.
+Using the same affine interpolation of the endpoint multipliers in both
+tests, we require
+\[
+ F_{\rm sl}\le Z_{\rm sl}+\lambda W_{\rm der}\quad\hbox{pointwise},\qquad
+ \mathbb EZ_{\rm sl}\le C_{\rm box},\qquad
+ 128\big((1+a_-)/2\big)^9(-C_{\rm box})\ge .001 .
+\]
+Here $a_-$ is the left correlation endpoint. As $M\ge((1+a_-)/2)^9$,
+these tests give $D\ge.001$ if $D'=0$ or $\lambda=0$.
+
+For the basic rows see \appfile{nearjoint/NearJoint.md}, (1)--(4).
+For instance, if $\phi'$ is convex, the trapezoid bound along each edge gives
+$\mathbb E[\phi(x)\mathcal N x]\le
+\mathbb E[\phi'(x)\sum_i(D_i x)^2]$.
+This allows a nonnegative multiplier on the left side minus the right.
+For the quadratic rows,
+Parseval leaves a scalar and, on each nonempty Walsh set of size $j$,
+a form $-A_k u^2+cuv-A_l v^2$ in the two coefficients $u,v$.
+The basic test requires $A_k,A_l\ge0$ and $4A_kA_l\ge c^2$.
+For example $J_x^2$ contributes $(d_0-d)^2$ to the scalar and
+$(j-1)^2a^{2j}$ to the coefficient of the corresponding square.
+To see how a first-level bound $\|b_1\|_2^2\le B(d)$ is used, add
+a nonnegative multiple of $B(d)-\|b_1\|_2^2$ to the expectation bound.
+This increases the scalar but reduces the first-level quadratic form.
+Ordinarily $B(d)=d/2$ by the odd mass bound
+$\mathbb E(b(X)-b(-X))^2/4\le d/2$.
+The 74 boxes for Section~\ref{sec:3} use $.4285d$ by \appfile{rev9/Level.md}.
+The last seven boxes of \appfile{rev9/band40/Whole.md} use
+$3d/8+1/32$ by \appfile{rev9/band40/Level.md}.
+
+\subsection{The common linear form and the first edge}
+
+Since $g=k-l+X_1(1-k-l)$, the linear form on the remaining signs is
+$L_0=(k-l)_1=\sum_{i>1}c_iX_i$. Write $V=\|L_0\|_2^2=w-m^2$,
+called $W$ in the projection appendices. For example, $L_0^2$ has only
+degrees zero and two, so $\mathbb E[L_0^2(K-rk-sd_0)]=s(d-d_0)V$.
+Another useful test follows from
+\[
+ \mathbb E[L_0^4-(k-l)L_0^3]=-\langle(k-l)_3,(L_0^3)_3\rangle,\qquad
+ \|(L_0^3)_3\|_2^2=6(V^3-3V R_4+2R_6),
+\]
+where $R_i=\sum_{h>1}c_h^i$. The second identity counts triples of
+distinct indices. Given $\|(L_0^3)_3\|_2^2\le C\mathbb E L_0^4+\alpha V+\beta$,
+completing a square yields
+\[
+ \mathbb E[(2c-Cc^2)L_0^4-2c(k-l)L_0^3]
+ \le \|(k-l)_3\|_2^2+c^2(\alpha V+\beta).
+\]
+Thus the cost splits into a third-level square and an affine function of
+$V$. For $V\le v_*$ one can take $(C,\alpha,\beta)=(0,6v_*^2,0)$.
+The sharper choices use $R_6\le\min(V,m^2)R_4$ and
+$\mathbb E L_0^4=3V^2-2R_4$. See \appfile{nearjoint/Adjacent40.md}
+and \appfile{dual/High30.md}, Sections 2--3.
+
+For the 115-entry tables write $z_i$ for the interpolated multipliers
+and $Z=\sum_{i=0}^{11}(.125+.025i)^2z_{88+i}$ for the weighted sum
+over the cubic tests. On $d\in[d_-,d_+]$, $w\in[w_-,w_+]$ take
+$v_*=w_+-(1-2d_+)^2$. The increment to the basic scalar bound is
+\[
+ 3v_*^2z_{85}+\beta Z+
+ V\left[z_{86}+\alpha Z+(d-d_0)
+ \{s(z_{79}+z_{80})-2(z_{81}+z_{82})\}\right].
+\]
+Here $z_{85}$ and $z_{88},\ldots,z_{99}$ are nonnegative.
+The first term bounds $z_{85}\mathbb E L_0^4$. Moving $z_{86}V$
+to the scalar leaves $z_{78}-z_{86}$ on the first-level difference
+square. The offsets follow from the identity for $L_0^2$ above and
+$\mathbb E[L_0^2(J_K-K+d_0)]=2(d_0-d)V$, and likewise for $H$.
+The two tables for $.30\le m\le.40$ check this cost at both
+$V=w_\pm-(1-2d)^2$ on a box $w\in[w_-,w_+]$, retaining the actual
+$d$ in the bicubic Bernstein bounds. When $w_-=0$ the lower endpoint
+for $V$ is zero.
+
+The 115-entry tables also use products of two slice quantities with
+$L_0$. For $j>0$ put $F_j=(k_j,l_j)^T$, $\sigma=(1,-1)^T$ and
+\[
+ Y^0=(k-d_0,l-d_0)^T,\quad Y^1=(K-d_0,H-d_0)^T,\quad
+ Y^2=(J_K,J_H)^T .
+\]
+Their multipliers on $F_j$ are $t(j)=(1,a^j,(j-1)a^j)$.
+Their means are $\epsilon_u(d-d_0)\mathbf1$ for $Y^u$, with
+$\epsilon=(1,1,-1)$ and $\mathbf1=(1,1)^T$.
+Rows 100--114 use $(u,v)=(0,1),(0,2),(1,1),(1,2)$ and both component
+indices $i,h\in\{0,1\}$, omitting duplicates when $u=v$.
+Multiplication by $L_0$ changes degree by one. With $e_i$ the coordinate
+vectors, the product $L_0Y_i^uY_h^v$ couples degrees $j,j+1$ by
+\[
+ \mathbf H_j=t_u(j)t_v(j+1)e_i e_h^T+t_v(j)t_u(j+1)e_h e_i^T.
+\]
+Put $b_*=\mathbf H_1^T\sigma/2$ and subtract $L_0^2 b_*^TY^0$ from the row.
+Since $\sigma^TF_1=L_0$, its degree-two pairing replaces $\mathbf H_1$ by
+$\bar H_1=\mathbf H_1-\sigma b_*^T$, averaging the two rows. Other edges
+$\bar H_j=\mathbf H_j$ are unchanged. Terms involving degree zero contribute
+\[
+ (d-d_0)\mathbb E[(\sigma^TF_1)(\xi^TF_1)],\qquad
+ \xi=\epsilon_u t_v(1)e_h+\epsilon_v t_u(1)e_i
+                -(\mathbf1^Tb_*)\sigma .
+\]
+The last term in $\xi$ accounts for the constant part of $Y^0$
+in the correction.
+
+Let $\mathcal R_j$ be multiplication by $L_0$ followed by projection from
+degree $j$ to $j+1$. Cauchy on the $j+1$ possible deletions from a set
+gives $\|\mathcal R_j\|\le h_j:=\sqrt{(j+1)v_*}$ for a box bound $v_*>0$
+on $V$. Embed successive levels isometrically in one Euclidean space so
+$U_{j+1}^*U_j=\mathcal R_j/h_j$. Indeed the prescribed component
+$U_j\mathcal R_j^*/h_j$ of $U_{j+1}$ is a contraction, so its Gram
+deficit can be realized in additional orthogonal dimensions. With these
+same embeddings for both slices,
+$\langle\mathcal R_j k_j,l_{j+1}\rangle
+=h_j\langle U_j k_j,U_{j+1} l_{j+1}\rangle$, and likewise for all
+four component pairs. A scalar matrix test in each coordinate now
+suffices. In the negative of the expectation form, a row of weight
+$\gamma$ adds
+\[
+ -\gamma(d-d_0)(\sigma\xi^T+\xi\sigma^T)/2
+ \quad\text{to block }(1,1),\qquad
+ -\gamma h_j\bar H_j/2\quad\text{to block }(j,j+1)
+\]
+and the transposed lower block. The test in \appfile{orbitplus/Block.md},
+Sections 1--3, bounds the discarded absolute row sums, including the first
+deleted edge, and reserves that much on the diagonal. It checks the two
+parity limits and uses backward Schur complements on the finite block
+matrix at each Bernstein control and both density endpoints. Affinity of
+the density correction and nonnegative Bernstein weights then give
+positive semidefiniteness throughout the box.
+
+For the pointwise test all four labels $(k,l)$ and the whole $(K,H)$
+square are included. The quantity $(s/r)\sum_i(D_i x)^2$ is the
+first-level mass under the conditional noise law, so it is at most
+$x(1-x)$ by Bessel. The sharper local bounds are in
+\appfile{nearjoint/NearJoint.md}, (4). Use the upper chord in $a$ for each convex cap. In the entropy term write $z=\min(x,1-x)$ and take the tangent to $z\log(1/z)$ at the midpoint $z_*>0$ of the local interval in $z$. After multiplication by $z$ this gives
+\[
+ z^2\log(1/z)\le z_*z+\bigl(\log(1/z_*)-1\bigr)z^2.
+\]
+The value at zero is defined by continuity. The logarithm is bounded from above by the rational series in the same appendix. For each such polynomial upper bound $Q_x$, write the conditional first-level mass as $\theta_x Q_x$ with $0\le\theta_x\le1$, using $\theta_x=0$ when $Q_x=0$. Hold $\theta_x$ fixed when forming the controls. Any mixture of valid lower bounds must use the same weights throughout the corresponding box. Multiplying by $512sM>0$
+clears the denominators before taking Bernstein controls in $a,K,H$.
+The coefficients of $J_K^2,J_H^2$ are positive, and their linear
+coefficients have degree at most two in $L_0$. Thus completing both
+squares leaves at most a quartic in $L_0$.
+For each sign of $L_0$, the integer test uses the corresponding odd
+coefficient bounds and a positive semidefinite Gram matrix on
+$(L_0^2,L_0,1)$. See \appfile{nearjoint/Projection55.md} and
+\appfile{nearjoint/Adjacent40.md}.
+
+\subsection{Coverage of the slice tables}
+
+All ranges are closed. The bound $D\ge.001$ requires $D'=0$ above
+the dividing line. Below it $\lambda=0$ at both ends of every box
+and hence throughout. A dash allows all feasible $w$.
+
+\begin{center}\small
+\begin{tabular}{@{}llllr@{}}\toprule
+$m$ or $d$ & $w$ & $a$ & Appendix & Boxes\\
+\midrule
+$d\in[.15,.18]$ & --- & $[.32,.93]$ & \appfile{nearjoint/NearJoint.md} & \\
+$d\in[.18,.20]$ & --- & $[.28,.93]$ & \textit{same table, total} & 74\\
+$[.55,.60]$ & --- & $[.42,.85]$ & \appfile{nearjoint/Projection55.md} & 49\\
+$[.50,.55]$ & $\le.69$ & $[.42,.80]$ & \appfile{nearjoint/Projection50.md} & 33\\
+$[.40,.50]$ & $\le.70$ & $[.42,.80]$ & \appfile{nearjoint/Adjacent40.md} & 49\\
+$[.30,.40]$ & $[.52,.65]$ & $[.42,.945]$ & \appfile{rev9/m30/Thirty.md} & 133\\
+$[.30,.35]$ & $[.65,.688]$ & $[.42,.945]$ & \appfile{dual/High30.md} & \\
+$[.35,.40]$ & $[.65,.704]$ & $[.42,.945]$ & \textit{same table, total} & 85\\
+\midrule
+$[.40,.50]$ & --- & $[.80,.945]$ & \appfile{rev9/band40/Whole.md} & 13\\
+$[.50,.70]$ & --- & $[.80,.945]$ & \appfile{rev9/Band.md} & 7\\
+\bottomrule\end{tabular}
+\end{center}
+
+Section~\ref{sec:3} gives $w<.6875$ for $m\le.35$ and
+$w\le45/64<.704$ for $m\le.40$. In minimizing $D$ on $[.28,.93]$,
+Section~\ref{sec:3} uses the 74 boxes only at interior minimizers
+outside the patch.
+As in Section~\ref{sec:2}, the polynomial $D$ is differentiable
+even at a boundary between boxes.
+
+\subsection{Large first-level mass and three-bit majority}
+
+For $.42\le a\le.80$ it remains to treat $m\in[.40,.50]$, $w\ge.70$,
+and $m\in[.50,.55]$, $w\ge.69$. Order the coefficients decreasingly
+after making them nonnegative, adjoining unused signs if necessary.
+Write $G=\operatorname{sgn}(X_1+X_2+X_3)$, $S=c_1+c_2+c_3$,
+and $d_G=\Pr(g\ne G)$. The type $J$ is zero if the three signs agree
+and otherwise records the minority index. Each type has mass $1/4$.
+For $p_i=\Pr(g\ne G\mid J=i)$, the identity $GX_i=1-2\mathbf1_{J=i}$
+for $1\le i\le3$ gives
+\[
+ c_i=1/2-2d_G+p_i,\qquad 3/2-S=2d_G+p_0.
+\]
+The certificates \texttt{caps1} and \texttt{caps2} in
+\appfile{major/Major.md}, Sections 1--3, give $S>1.36$ in the first
+case and $S>1.34$ in the second, hence $d_G<.07$ and $d_G<.08$,
+respectively.
+
+First exclude $S\le1.15$ and $S\le1.108$, respectively.
+For $A>1$ and $H_0\ge0$ use a global bound
+\[
+ \max(H_0,A|x|)\le C+(A-1)x^2+\sum_f\lambda_f\cos(fx).
+\]
+At $x=L_0$ the left side dominates $A(k-l)L_0+H_0\mathbf1_{k=l}$.
+Since $\mathbb E[(k-l)L_0]=V$ and $\Pr(k=l)\ge m$, this yields
+$w\le m^2-H_0m+C+\sum_f\lambda_f\prod_{i>1}\cos(fc_i)$.
+The assumption on $S$ bounds the sum of the largest $n$ remaining
+coefficients by $n(S-m)/2$ for $n\ge2$. When $fc_2<3\pi/2$ and $f>0$,
+the negative factors, if any, form an initial segment. Their product
+is controlled using the concavity of $\log(-\cos t)+t^2/2$ on
+$(\pi/2,3\pi/2)$. A zero factor gives a zero product.
+
+Next exclude $1.15\le S\le1.36$ and $1.108\le S\le1.34$,
+respectively. Put $V'=w-\sum_{i=1}^3 c_i^2$. If $V'>0$,
+$Y=-G\sum_{i>3}c_iX_i/\sqrt{V'}$ has the same symmetric law on each type.
+Write $B=\mathbf1_{g\ne G}$. Then $\mathbb E[BY]=\sqrt{V'}/2$.
+Applying $BY\le Bt_j+(Y-t_j)_+$ on type $j$ gives
+\[
+ 2\sqrt{V'}\le\sum_{j=0}^3 t_jp_j+
+       \tfrac12\mathbb E\sum_{j=0}^3(|Y|-t_j)_+ .
+\]
+Substitute $p_i=1+c_i-S-p_0$ for $i>0$ and choose
+$0\le t_1\le t_2\le t_3\le t_0\le t_1+t_2+t_3$ so the $p_0$ term
+can be discarded. A second quadratic and cosine upper bound, now for
+the sum of positive parts divided by two, gives a bound $C_*$ on
+the expectation term. Thus, also when $V'=0$,
+\[
+ w\le\sum_{i=1}^3 c_i^2+
+   \tfrac14\Big[C_*+\sum_{i=1}^3t_i(1+c_i-S)\Big]_+^2.
+\]
+The two steps give upper bounds $.69996862$ and $.69982711$ for $w$
+in the first case, each below $.70$. In the second case they give
+$.68859810$ and $.68994774$, each below $.69$.
+
+To pass from distance to moment, fix a three-sign observation $x$.
+Write the posterior as $A+u-v$, with $A$ the majority posterior and
+$u,v$ the probabilities of additions and deletions. Convexity bounds
+the gain by $(A+u)^9-A^9$ minus $A^9-(A-v)^9$.
+In each group of four true slices the mismatch probabilities sum to
+$\tau=4d_G$ by balance. Denote them in decreasing order by
+$t_1\ge\cdots\ge t_4$, set $t_5=0$
+and let $K_i$ be the corresponding three-sign noise probabilities at $x$.
+Then $z=u$ or $v$ equals $T_a^{\rm tail}\sum_i K_i I_i$ for the
+corresponding indicators of changes. For $1\le j\le9$, hypercontractivity with
+$P_j=1+(j-1)r$ gives
+\[
+ \mathbb E z^j\le
+ \left[\sum_{i=1}^4(t_i-t_{i+1})
+               \Big(\sum_{h\le i}K_h\Big)^{P_j}\right]^{j/P_j}.
+\]
+Indeed each increment of the $P_j$-th power is largest with all earlier
+indicators present. This bound is convex in the ordered list and exact
+for $j=1$. To handle the loss, fix a tangent $R-Uy$ below
+$\sum_{h=0}^8(1-y)^h$ on $[0,1]$ independently of both lists.
+At $y=v/A\in[0,1]$ this gives
+\[
+ \mathbb E[A^9-(A-v)^9]\ge A^8 R\mathbb E v-A^7 U\mathbb E v^2,
+ \qquad U\ge0.
+\]
+The resulting upper bound on gain is convex in each list even after
+averaging over $x$. For $\tau>0$ it suffices
+to check lists equal to $\tau/n$ on their first $n$ positions and
+zero elsewhere, since their mixture weights are $n(t_n-t_{n+1})/\tau$.
+At a vertex the bound divided by $\tau$ is nondecreasing, as the only
+negative term is linear before division. Including $\tau=0$ leaves
+the larger of zero and the bound at the maximal $\tau$.
+Section 4 of \appfile{major/Major.md} checks the subsets up to permutation,
+with distance limits $.08,.085,.09,.10$ on successive intervals cut at
+$.37,.50,.60,.70,.95$. Both cases therefore give the direct bound
+$\Delta_9>10^{-6}$, or $D>.000256>.0001$.
+
+\section{A common Gram matrix and the spectral tail}\label{sec:6}
+
+Fix a type D or E table with $.52\le l\le w\le W\le .677$ and $m\le M=.30$.
+We bound $\mathbb E Z+\lambda_{32}Y_{32}$ from Section~\ref{sec:4}
+throughout its correlation interval. Every product involving multiplication
+by $L$ uses the same two projections at each Walsh degree. Keeping these
+projections gives a Gram matrix of order three, independent of the
+dimension of the Walsh space.
+
+\subsection{Which inner products occur}
+
+Write $\mathcal U\chi_A=\sum_{i\notin A}c_i\chi_{A\cup\{i\}}$ on Walsh
+characters and $\mathcal V=\mathcal U^*$. Then $L$ acts by
+$\mathcal U+\mathcal V$. For $d\ge1$ set
+\[
+\begin{aligned}
+ G_d&=g_d,\qquad P_d=\mathcal U g_{d-1},\qquad R_d=\mathcal V g_{d+1},\\
+ M_d&=(Lg)_d=P_d+R_d,\qquad H_d=(Lh)_d=a^{d-1}P_d+a^{d+1}R_d,\\
+ J_d&=(Lj)_d=s\big((d-2)a^{d-1}P_d+d a^{d+1}R_d\big).
+\end{aligned}
+\]
+Missing levels vanish, $P_1=0$ and $(M_0,H_0,J_0)=(w,aw,0)$.
+Within a level write $UV$ for $\langle U,V\rangle$ and $U^2$ for
+$\|U\|_2^2$. Put $E=[d\text{ even}]$. Multiplication by $L$ flips parity,
+so odd outputs come from the even parts $e,y,j_E$. Rows 53--58 and
+62--65 are respectively
+\[
+ L^2(e^2,o^2,ey,oz,y^2,z^2),\qquad
+ L^2(ej_E,oj_O,yj_E,zj_O).
+\]
+Parseval gives their combined contribution at each positive degree
+\[
+ \lambda_{53+E}M_d^2+\lambda_{55+E}M_dH_d+\lambda_{57+E}H_d^2
+ +\lambda_{62+E}M_dJ_d+\lambda_{64+E}H_dJ_d .
+\]
+In particular row 54 is $L^2o^2$ on the cube. Only on the oriented
+representative can one replace $o^2$ by $o$. Since $L^2=w+P_2$, rows
+59--61, namely $L^4,L^3o,L^2e$, add
+$\lambda_{59}P_2^2+\lambda_{60}P_2M_2+\lambda_{61}G_2P_2$
+at degree two. All these rows together give at degree zero
+\[
+ c w^2,\qquad c=\lambda_{54}+a\lambda_{56}+a^2\lambda_{58}
+                         +\lambda_{59}+\lambda_{60}.
+\]
+With $b=(l+W)/2$ add $c(2b[d=1]-b^2)$ to the coefficient of
+$\mu_d=G_d^2$ for every $d\ge1$. Since $\sum\mu_d=1$ and $\mu_1=w$,
+the remainder is $c(w-b)^2$. Reserve
+$U_0=(\bar c)_+(W-l)^2/4$, with $\bar c$ the largest Bernstein
+control of $c$ on the interval.
+
+For rows 46--52 let $z_d=G_d R_d=G_{d+1}P_{d+1}$ by adjointness.
+Use $\mathbf h_d$ from Section~\ref{sec:4}. The subtraction of
+$\mathbf h_1 eL^2$ cancels the first edge since $z_1=\mathbb E eL^2$.
+Write the resulting contribution as $\sum_{d\ge1}\alpha_d z_d$, with
+$\alpha_1=0$ and $\alpha_d=(\lambda_{46},\ldots,\lambda_{52})\cdot\mathbf h_d$
+for $d\ge2$. This time we retain the signed products in the Gram matrices.
+
+Rows 66--73 use both signs of
+$L^4(y-r^2e)-rs\,t_*eL^2$, where
+$t_*=3(l+W)-4M^2$ and $B_*=W(3(W-l)+4M^2)$.
+Balance removes degree zero and the degree-four terms cancel, so the
+expectation before choosing a sign is $rs\langle G_2,(L^4-t_*L^2)_2\rangle$.
+The $ij$ coefficient of this projection is
+$2c_ic_j(6w-t_*-4(c_i^2+c_j^2))$ for $i<j$. Its parenthesis has
+modulus at most $B_*/W$ and $\sum_{i<j}4c_i^2c_j^2\le2W^2$.
+Young's inequality therefore gives the bound
+$rs(\mu_2/(2v)+vB_*^2)$ for either sign, using $v=1/4,3/4,2,6$
+in successive pairs (minus, then plus). Only the first summand is
+confined to degree two.
+
+\subsection{Coupling across the finite cutoff}
+
+Let $D_0=\texttt{dim}$, which ranges from 14 to 67 in these tables. For $d<D_0$ put coefficients
+$\alpha_d/2+\phi_d$ and $\alpha_d/2-\phi_d$ on $G_dR_d$ and
+$G_{d+1}P_{d+1}$ respectively, with $\phi_d$ free. For $d\ge D_0$
+put the entire edge on $G_dR_d$, including the edge at the cutoff.
+Independently add $\chi G_dM_d$ at \emph{every} odd degree, with $\chi$
+free. The sum is $\chi\mathbb E[oLe]=0$ since $eo=0$.
+
+Cauchy--Schwarz on the $d+1$ summands of each output coefficient
+gives $\|\mathcal U|_d\|^2\le(d+1)W$, also the upper bound for
+$\|\mathcal V|_{d+1}\|^2$ by adjointness. The table adds nonnegative
+multiples of
+\[
+ \mu_d-\frac{P_{d+1}^2}{(d+1)W}\quad(1\le d<D_0),
+ \qquad
+ \mu_d-\frac{R_{d-1}^2}{dW}\quad(2\le d\le D_0+1).
+\]
+The last multiplier, denoted by $\beta$, puts a negative term in the
+$D_0$ block and $+\beta\mu_{D_0+1}$ in the tail. For $2\le d<D_0$ use
+also both slacks in
+\[
+ (l-2\min(dM^2,W))\mu_d\le
+ P_{d+1}^2-R_{d-1}^2
+ =\sum_{|A|=d}\widehat g(A)^2
+       \left(w-2\sum_{i\in A}c_i^2\right)\le W\mu_d .
+\]
+Indeed the terms exchanging distinct indices cancel in
+$\mathcal V\mathcal U-\mathcal U\mathcal V$.
+To locate these multipliers let $n_0$ be the number of cuts plus 74
+for D or 75 for E. Slot $n_0$ is zero and slot $n_0+1$ holds $\chi$.
+Starting at $n_0+2+5(d-1)$ are $\phi_d$, the two norm multipliers
+and the upper and lower commutator multipliers, in that order.
+At $d=D_0$ the first norm slot instead holds $\beta$.
+Unused slots have no effect. See \appfile{red/ConeReview.md}
+for the inequalities and \appfile{spectrum/PowerE.md} for the E indexing.
+
+Add the scalar row bounds from Section~\ref{sec:4}, with rows 23, 35
+and the type E addition as in Section~\ref{sec:7}. Put $t_d=a^d$ and $q_d=(d-1)st_d$.
+Before the auxiliary terms the coefficient of $\mu_d$ for $d>3$ is
+$A^\infty_E(a)+\delta_d$, where
+\[
+ \begin{aligned}
+ \delta_d={}&\lambda_{5-E}t_d^2+\lambda_{7-E}t_d+
+ \lambda_{10-E}t_dq_d+\lambda_{12-E}q_d\\
+ &-\lambda_{13}(t_d^2+ds a^{2d-2})+\lambda_{21-E}q_d^2 .
+ \end{aligned}
+\]
+Here $A^\infty_E$ retains all terms independent of $d$ at fixed parity,
+including the tangent and the $vB_*^2$ contributions with their factors.
+
+Let $Q_d$ be the resulting symmetric coefficient matrix on $(G_d,P_d,R_d)$,
+halving each cross coefficient and zeroing terms in $P_1$.
+For $1\le d\le D_0$ use common Bernstein degree $N=\max(10,2D_0+4)+1$.
+For endpoints $a_-,a_+$ and corresponding multipliers $\lambda_i^\pm$,
+the control of $\lambda_i a^j$ at index $k$ is
+\[
+ \binom Nk^{-1}[x^k](\lambda_i^-+\lambda_i^+ x)
+ (a_-+a_+x)^j(1+x)^{N-1-j}.
+\]
+This follows by homogenizing the affine interpolants. The largest
+powers arise on expanding terms such as
+$s^2a^{2D_0}$ and $sa^{2D_0+2}$. For each \emph{matrix} control $Q_{d,k}$
+the test checks all principal minors of
+\[
+ \sigma\,\operatorname{diag}\big(1,(dW)^{-1},((d+1)W)^{-1}\big)-Q_{d,k}
+ \qquad(\sigma\ge0)
+\]
+for nonnegativity, after congruence by $\operatorname{diag}(1,dW,(d+1)W)$
+and positive scaling. Bernstein weights form a convex combination.
+Taking the trace against the actual positive semidefinite Gram matrix
+thus bounds the block by $\sigma(\mu_d+\mu_{d-1}+\mu_{d+1})$.
+Summation costs at most $(3-l)\sigma$ since $\mu_0=0$ and $\mu_1=w$.
+
+\subsection{A Schur bound for all remaining degrees}
+
+Let $h_*=a_+$ and let $P_*$ bound the absolute endpoint multipliers.
+Choose $K>D_0$ with
+\[
+ (K+2)^2h_*\le(K+1)^2,\qquad
+ 40\varepsilon_K\le10^{-10},\qquad \varepsilon_K=P_*(K+2)^2h_*^K .
+\]
+For $D_0<d\le K$ substitute
+$H_d=a^{d-1}(M_d-sR_d)$ and
+$J_d=sa^{d-1}((d-2)M_d+(2-ds)R_d)$.
+The resulting form is
+\[
+ A G_d^2+B_d G_dM_d+C M_d^2+\alpha_d G_dR_d+Q M_dR_d+F R_d^2 ,
+\]
+where $A=A^\infty_E+\delta_d+\beta[d=D_0+1]$, $B_d=(1-E)\chi$,
+and $C,Q,F$ come from the five products above. Explicitly, with
+$u=a^{d-1}$, $f=2-ds$ and
+\[
+ (U,V,X,Y)=(\lambda_{55+E}u,\lambda_{57+E}u^2,
+              \lambda_{62+E}u,\lambda_{64+E}u^2),
+\]
+they are
+\[
+ \begin{aligned}
+ C&=\lambda_{53+E}+U+V+s(d-2)(X+Y),\\
+ Q&=s\big(-U-2V+fX+(f-(d-2)s)Y\big),\qquad F=s^2(V-fY).
+ \end{aligned}
+\]
+For $d>K$ first retain only
+$A=A^\infty_E$, $B_d$ and $C=\lambda_{53+E}$, setting
+$\alpha_d,Q,F$ to zero. We bound the omitted terms below.
+
+Bound $A^\infty_E$ by its largest Bernstein control for each parity.
+Enclose the tail coefficients by outward interval operations on a
+$10^{-16}$ grid.
+Take one $\tau\ge0$ with $V_d=\tau-\bar C_d\ge10^{-16}$ at every
+level, where $\bar C_d$ is the upper endpoint for $C$.
+Completing the square in $M_d$ costs $\tau M_d^2$ and leaves at most
+\[
+ \left(A+\frac{B_d^2}{4V_d}\right)G_d^2
+ +\left(\alpha_d+\frac{B_d Q}{2V_d}\right)G_dR_d
+ +\left(F+\frac{Q^2}{4V_d}\right)R_d^2 .
+\]
+Transfer the positive part of the last coefficient times $(d+1)W$
+to the next diagonal using $R_d^2\le(d+1)W\mu_{d+1}$.
+On $(\sqrt{\mu_d})$ take diagonal upper bounds $a_d$ including
+these transfers, and upper bounds $\omega_d^2$ on
+$(d+1)W|\alpha_d+B_dQ/(2V_d)|^2/4$.
+These are bounds on the squared off-diagonal entries by
+$|G_dR_d|\le\sqrt{(d+1)W\mu_d\mu_{d+1}}$, with the signed sum
+enclosed before taking its modulus.
+
+For $\zeta\ge0$ start with $p_{D_0+1}=\zeta-a_{D_0+1}$ and round
+$p_{d+1}=\zeta-a_{d+1}-\omega_d^2/p_d$ downwards.
+Strict positivity through $K+1$ and $p_{K+2}\ge0$ prove the tridiagonal
+bound $\zeta I$ by Schur complementation. Level $K+1$ receives edge
+$K$ and its nonnegative transfer. Level $K+2$ represents the other
+parity. All later retained diagonals are isolated and bounded by one of
+these two. This accounts for the nondecaying terms at every degree.
+
+For the omitted terms, $(d+1)^j h_*^{k(d-1)}$ is nonincreasing for
+$d>K$, $k\ge1$, $0\le j\le2k$, by the cutoff condition. The six terms of
+$\delta_d$ cost at most $\varepsilon_K$ after summing against $\mu_d$, since their
+absolute factors after removing $P_*h_*^{d-1}$ sum to at most
+$1+1+2(d-1)+(1+d)+(d-1)^2\le(d+1)^2$. The edges cost at most $7\varepsilon_K$ by
+$|\alpha_d|\le7P_*d h_*^d$,
+$|z_d|\le\sqrt{(d+1)W\mu_d\mu_{d+1}}$ and
+$\sum\sqrt{\mu_d\mu_{d+1}}\le1$. The same norm bounds give
+\[
+ \sum_{d>K}H_d^2\le4(K+2)h_*^{2K},\qquad
+ \sum_{d>K}J_d^2\le4(K+2)^3 h_*^{2K},
+\]
+by bounding each squared sum by twice the sum of squares.
+As $\sum_{d\ge0}M_d^2=w$, Cauchy--Schwarz bounds the weighted
+$M_dH_d,H_d^2,M_dJ_d,H_dJ_d$ sums by $2,4,2,4$ times $\varepsilon_K$, respectively.
+Their total with the diagonal and edge errors is at most
+$(1+7+2+4+2+4)\varepsilon_K=20\varepsilon_K\le10^{-10}$.
+
+Finally $\sum_{d>D_0}\mu_d\le1-l$ and
+$\sum_{d>D_0}M_d^2\le w-w^2$ by $g^2=1$ and $M_0=w$.
+We have proved the dimension-independent bound
+\[
+ \mathbb E Z+\lambda_{32}Y_{32}\le (3-l)\sigma+U_0+(1-l)\zeta+
+      \tau\max_{l\le x\le W}x(1-x)+10^{-10}.
+\]
+The verifier takes the least right side over the tested pairs
+$(\tau,\zeta)$ and rounds it upwards to a multiple of $10^{-12}$
+to obtain $U_{\rm spec}$.
+See \appfile{spectrum/PowerC.md} and \appfile{spectrum/PowerE.md}.
+
+\section{A common fourth moment}\label{sec:7}
+
+In the setting of Section~\ref{sec:6}, rows 23 and 35 test $|L|$ and $L^4$.
+Write $b_i=|c_i|$, omit zero coefficients and put $S_j=\sum_i b_i^j$.
+The identity $\mathbb E L^4=3w^2-2S_4$ follows by pairing the four signs,
+with a correction for four equal indices. At fixed $w$, reducing $S_4$ increases
+the fourth moment. We show how much it decreases our upper bound for
+the first absolute moment. Throughout, $0<l\le w\le W$ and $m\le M=.30$.
+
+\subsection{Smoothing the Rademacher sum}
+
+For $x>0$ define
+\[
+\begin{aligned}
+ T(x)={}&\tfrac14+\tfrac18 x^2+.798x\exp(-1/(2x^2))\\
+ &+.798\cdot.858\left(\frac{2}{\pi^2}\exp(-\pi^2/(16x^2))
+                       +1.773x(.08+.18x^2)\right).
+\end{aligned}
+\]
+\begin{lemma}\label{lem:smoothing}
+Let $R=M^2w-S_4=\sum_i b_i^2(M^2-b_i^2)\ge0$ and $c_0=.797885$. Then
+\[
+ \mathbb E|L|\le c_0\left(\sqrt w+\frac{M^2}{\sqrt w}T(M/\sqrt l)\right)
+       -2\gamma R,\qquad
+ \gamma=\frac{c_0}{8W^{3/2}}\left(1+\frac{M^2}{2W}\right).
+\]
+\end{lemma}
+
+\begin{proof}
+Independently of the signs, choose $i$ with probability $q_i=b_i^2/w$
+and then draw $V$ uniformly from $[-b_i,b_i]$. Jensen's inequality gives
+$\mathbb E|L|\le\mathbb E|L+V|$. The characteristic function of $L+V$ is
+$P(t)Q(t)$, where
+\[
+ P(t)=\prod_i\cos(b_it),\qquad
+ Q(t)=\sum_i q_i\frac{\sin(b_it)}{b_it}.
+\]
+The quotient at zero is interpreted by continuity. The choice of the
+$q_i$ will allow us to average the separate cosine powers below.
+Set $G(t)=\exp(-wt^2/2)$ and $c=\sqrt{2/\pi}$. Comparison with a centered
+Gaussian of variance $w$ gives
+\[
+ \mathbb E|L+V|-c\sqrt w
+   =\frac2\pi\int_0^\infty\frac{G(t)-P(t)Q(t)}{t^2}\,dt .
+\]
+Indeed, integrating $(1-\cos(ty))/t^2$ over $t>0$ gives $\pi |y|/2$.
+To see this, insert $t^{-2}=\int_0^\infty u e^{-ut}\,du$ and integrate
+first in $t$, leaving $\int_0^\infty y^2/(u^2+y^2)\,du$.
+Take expectations separately before subtracting.
+
+\emph{Low frequencies.}
+For $0\le z\le1$, $z\le\tan z\le z+z^3/3+z^5/4$.
+For the upper bound, multiply the proposed polynomial by the lower
+bound $1-z^2/2+29z^4/720$ for $\cos z$ and subtract the upper bound
+$z-z^3/6+z^5/120$ for $\sin z$. The difference is
+$z^5(83/720-241z^2/2160+29z^4/2880)\ge0$.
+Integrating $-\tan z$ bounds $\log\cos z$ between $-z^2/2-z^4/12-z^6/24$
+and $-z^2/2$. For $0\le t\le1/m$ we have $0\le P\le G$ and
+$1-Q\le S_4t^2/(6w)$ by $\sin z\ge z-z^3/6$. Using $1-e^{-u}\le u$ gives
+\[
+ G-PQ=(G-P)+P(1-Q)
+ \le G\left(\frac{S_4t^4}{12}+\frac{S_6t^6}{24}+\frac{S_4t^2}{6w}\right).
+\]
+Integrate the right side against $2/(\pi t^2)$ over the full half-line.
+The integrals of $1,t^2,t^4$ against $G$ have ratios $1,1/w,3/w^2$,
+so the low frequencies contribute at most
+$c(S_4/(4w^{3/2})+S_6/(8w^{5/2}))$.
+
+\emph{High frequencies.}
+Put $x=m/\sqrt w$. Beyond $1/m$, use $t^{-2}\le m^3t$
+to bound the Gaussian contribution by $c^2m^3 e^{-1/(2x^2)}/w$.
+The product $PQ$ stays nonnegative up to $\pi/(2m)$.
+Beyond this point the smoothing factor controls the peaks of $|P|$.
+Indeed, with $B=\sum_i\sin^2(b_it)$, Cauchy--Schwarz gives
+$\sqrt w\,t|Q|\le\sqrt B$, while $\cos^2 z=1-\sin^2 z$ gives
+$|P|^{1/2}\le e^{-B/4}$.
+Use $\sup_{B\ge0}\sqrt B e^{-B/4}=\sqrt{2/\mathrm e}$ and the weighted
+arithmetic--geometric mean inequality on the other half of $|P|$ to get
+\[
+ \sqrt w\,t|PQ|\le\sqrt{2/\mathrm e}\sum_i q_i|\cos(b_it)|^{w/(2b_i^2)}.
+\]
+
+For $b=b_i$, integrate $t^{-3}|\cos(bt)|^{w/(2b^2)}$ from $\pi/(2m)$.
+Up to $\pi/(2b)$ the cosine power is at most $e^{-wt^2/4}$, giving
+a bound $(2m^2/\pi^2)e^{-\pi^2/(16x^2)}$ for this part.
+On the remaining periods substitute $bt=k\pi\pm u$ to obtain
+\[
+ b^2\int_0^{\pi/2}(\cos u)^{w/(2b^2)}K(u)\,du,\qquad
+ K(u)=\sum_{k\ge1}\big((k\pi-u)^{-3}+(k\pi+u)^{-3}\big).
+\]
+Indeed, the Jacobian contributes $1/b$ and the factor $t^{-3}$ contributes
+$b^3/(k\pi\pm u)^3$. For each $k$, the sum of the two fractions in $K$ has
+a power series in $u^2$ with nonnegative coefficients, so $K$ is convex
+in $u^2$. Its endpoint values are
+$2\zeta(3)/\pi^3$ and $(14\zeta(3)-8)/\pi^3$. Using
+$\zeta(3)<\sum_{k=1}^{10} k^{-3}+1/200$ shows that the chord lies below
+$.08+.09u^2$. Integrating this polynomial against $e^{-wu^2/(4b^2)}$
+on the half-line bounds the last display by
+$b^2\sqrt\pi\,(b/\sqrt w)(.08+.18 b^2/w)$.
+
+Using $b\le m$ in each term of the weighted average, the Gaussian tail
+and the cosine integrals together contribute at most
+\[
+ \frac{c^2m^2}{\sqrt w}\left[
+ x e^{-1/(2x^2)}+\sqrt{2/\mathrm e}
+ \left(\frac{2}{\pi^2}e^{-\pi^2/(16x^2)}
+ +\sqrt\pi\, x(.08+.18 x^2)\right)\right].
+\]
+Since $c<.798$, $\sqrt{2/\mathrm e}<.858$ and $\sqrt\pi<1.773$,
+this is bounded by $cm^2(T(x)-1/4-x^2/8)/\sqrt w$.
+Increase $m$ to $M$ here by monotonicity. All terms are still nonnegative,
+so we may replace the common factor $c$ by $c_0>c$.
+Now use $S_6\le M^2 S_4$ and then $S_4=M^2w-R$ in the low-frequency bound.
+The coefficient subtracted per unit of $R$ is
+\[
+ c_0\left(\frac1{4w^{3/2}}+\frac{M^2}{8w^{5/2}}\right)\ge2\gamma .
+\]
+The remaining terms give the stated bound since $T(M/\sqrt w)\le T(M/\sqrt l)$.
+The integral argument also appears in \appfile{low/m10/FirstLevel.md}.
+\end{proof}
+
+\subsection{Combining the rows before distributing over degrees}
+
+Set $b=(l+W)/2$ and $S(t)=(l+W)t-lW$. For $l\le t\le W$ the
+midpoint tangent gives $\sqrt t\le(t+b)/(2\sqrt b)$, and $t^2\le S(t)$.
+For $t^{-1/2}$ use $F(t)=1/\sqrt l$ in type D and, by convexity, the chord
+\[
+ F(t)=\frac{W-t}{W-l}\frac1{\sqrt l}
+           +\frac{t-l}{W-l}\frac1{\sqrt W}
+\]
+in type E, taking the constant value when $l=W$. Define the affine function
+$A(t)=c_0((t+b)/(2\sqrt b)+M^2 T(M/\sqrt l) F(t))$.
+For $0\le\lambda_{35}\le\gamma\lambda_{23}$, Lemma~\ref{lem:smoothing}
+and $\mathbb E L^4=3w^2-2M^2w+2R$ give
+\[
+ \lambda_{23}\mathbb E|L|+\lambda_{35}\mathbb E L^4
+ \le \lambda_{23}A(w)+\lambda_{35}\big(3S(w)-2M^2w\big).
+\]
+Indeed, the omitted term is $2(\lambda_{35}-\gamma\lambda_{23})R\le0$.
+
+For each fixed correlation $a$, the right side is affine in the true
+weight $w$. Only now do we write its value as the $\mu_d$-weighted sum
+of its values at $I_d=\mathbf1_{\{d=1\}}$, using
+$\sum_{d\ge1}\mu_d=1$ and $\sum_{d\ge1}\mu_d I_d=w$.
+The extrapolations at $0,1$ need satisfy no separate moment bounds.
+The same argument allows upper approximations to the inverse square roots
+and to $T$ in $A$, since both chord weights are nonnegative at $w$.
+
+More precisely, the computation uses upper bounds for the inverse square
+roots to precision $10^{-18}$, obtained by integer square roots.
+In $T$ it uses a lower bound on $\pi$ and bounds $e^{-z}$ for $z\ge0$ by
+the reciprocal of $\sum_{j=0}^{56}z^j/j!$, rounded upwards. Write $\widetilde A$ for the
+resulting affine function and $A_i^+$ for $\widetilde A(i)$ rounded upwards
+to a multiple of $10^{-24}$. The required comparison is
+\[
+ \sum_{d\ge1}\mu_d A_{I_d}^+
+ \ \ge\ \sum_{d\ge1}\mu_d\widetilde A(I_d)
+ \ =\ \widetilde A(w)\ \ge\ A(w).
+\]
+This suffices since $\lambda_{23}\ge0$.
+See \appfile{spectrum/PowerD.md} and \appfile{spectrum/PowerE.md}.
+
+All 95 type D and 35 type E tables satisfy the joint multiplier condition.
+At each endpoint the raw integers $p_{23},p_{35}$ are positive and satisfy
+\[
+ 256W^5 p_{35}^2 < c_0^2(2W+M^2)^2p_{23}^2 .
+\]
+Taking square roots gives $p_{35}\le\lfloor\gamma p_{23}\rfloor$, so the
+entire row 35 multiplier is covered by the saving on row 23.
+Since $\gamma$ is fixed on the band, $\lambda_{35}$ and
+$\gamma\lambda_{23}-\lambda_{35}$ are affine in the interpolation
+parameter. Their nonnegativity at the endpoints suffices.
+
+Type E also uses row 74, zero in space, with $\lambda_{74}\ge0$.
+Its spectral coefficient per unit multiplier is
+$.677-I_d-.20\mathbf1_{\{d\ {\rm even}\}}$. This equals $-.323$ at degree
+one. Since $\mu_0=0$ and $\sum_{d\ {\rm even}}\mu_d=\mathbb E e^2$,
+summing with the true weights gives $.677-w-.20\mathbb E e^2\ge0$
+by Section~\ref{sec:3}. This justifies adding the row to the upper bound.
+The tables cover the 225 closed cells cut out by their endpoints on
+$[.425,.85]\times[.52,.677]$ in $(a,w)$ for $m\le .30$. For each of the 95 type D and 35 type E
+tables, the middle stage of \appfile{verify.py} uses the spatial
+threshold $U_{\rm spec}+10^{-4}$. Once the following spatial test
+succeeds, Lemma~\ref{lem:whole-cube} therefore gives $D(a)\ge10^{-4}$
+at every stationary point in the region.
+
+\subsection{The spatial test on the whole real line}
+
+Subtract \(T_{\rm sp}=U_{\rm spec}+\eta\) from the spatial expression of
+Section~\ref{sec:4}. We show how to test the result on a closed box in
+\((a,u,v)\), leaving \(L,j_E,j_O\) unrestricted. Split each posterior axis
+at zero and at every active hinge. The two formulas for a hinge agree in
+value and first derivative at its cut. For \(e=0\) keep both orders of the
+posterior intervals. For \(e=\pm1\), interchanging antipodes preserves
+\(o=0\) and negates \(z,L,j_O\), so one order suffices. In particular the
+factor in row 54 is \(o^2\), equal to \(o\) in the chosen orientation.
+
+\paragraph{Eliminating the gradients.}
+Let \(\Phi\) be the sum of the hinge functions of Section~\ref{sec:4}
+with their multipliers. For each of \((h,h^-)=(u,v),(v,u)\), the gradient terms are minus half of
+\(Z_B B^2+NB\) for the corresponding gradient \(B\), where
+\[
+\begin{aligned}
+ Z_B&=\lambda_{13}+2r\lambda_{14}h+3r\lambda_{37}h^2+r\Phi'(h),\\
+ N&=a\sqrt{W/s}\,[\lambda_{24}(1+h)+s\lambda_{36}(1+h^-)].
+\end{aligned}
+\]
+Here \(Z_B\) may have either sign. Replace the convex factor \(a\sqrt{W/s}\)
+by its upper chord before multiplying by \(s\), using
+\(\lambda_{24},\lambda_{36}\ge0\). Fix an endpoint of the
+opposite interval for \(h^-\). Expand \(Z_B,N\) in Bernstein degree \((7,7)\)
+in \((a,h)\). For each pair of controls \(z_0,n_0\), rounded upwards,
+choose one polynomial upper bound \(C\) for \(B^2\) valid on the entire
+box and any \(q>0\) with \(z_0+q\ge0\). Since \(B\ge0\),
+\[
+ z_0 B^2+n_0B\le (z_0+q)C+n_0^2/(4q).
+\]
+The bounds \(C\) have degree \((1,2)\). Use upper chords in \(a\) for
+the bounds of Section~\ref{sec:4}. The two biased bounds have second
+derivatives \(4(1+|h|)^2/(1+a)^3\) and \(7(1-|h|)^2/(2(1-a)^3)\).
+In the entropy bound, take the chord
+of \(2s^{-1}a/\operatorname{atanh}a\), convex since its positive
+reciprocal is concave by the power series. For \(x=1-|h|\), replace
+\(x\log(2/x)\) by its midpoint tangent before multiplying by \(x\).
+Endpoint enclosures are specified in \appfile{center/Spatial.md}.
+
+Multiply each bound by its own basis weight and sum using the identity
+\[
+ B_{i,n}B_{j,m}=\frac{\binom ni\binom mj}{\binom{n+m}{i+j}}B_{i+j,n+m}
+\]
+for Bernstein basis functions. Thus \(C\) can vary with the source
+index. The original cost is affine in \(h^-\)
+at fixed \(B\), so interpolate the two endpoint bounds. Subtracting the
+rounded-up costs gives a lower bound in tensor degree \((8,9,9)\). The
+benchmark has degree eight in \(a\) by cancellation of the odd powers.
+
+\paragraph{Rounding before minimization.}
+At each of the \(900\) controls the expression has the form
+\[
+ F(L)+t|L|+\sum_{\alpha=E,O}
+ \bigl(p_\alpha j_\alpha^2+J_\alpha(L)j_\alpha\bigr),
+ \qquad \deg F\le4,\quad \deg J_\alpha\le2.
+\]
+Here \(t\) comes from row 23 and \(p_E,p_O\) from rows 20 and 21.
+For example rows 66--73 contribute
+\(\sum_{i=66}^{73}(-1)^{i+1}\lambda_i
+ [L^4(y-r^2e)-rs\,t_*eL^2]\) before taking controls.
+
+Put \(\epsilon=10^{-13}\). Round \(t\) down and replace \(p_\alpha\)
+by \(P_\alpha=\epsilon(\lfloor p_\alpha/\epsilon\rfloor-1)>0\).
+In \appfile{center/powerC.py} each ordinary coefficient of \(F\) can
+gain less than \(12\epsilon\) from signed rounding. There is one common
+group, at most three groups per side, one mixed term and separate
+constant contributions. Each coefficient of \(J_\alpha\) has at most
+three roundings. For the resulting perturbation \(\delta\) of \(J_\alpha\),
+\[
+ \epsilon j_\alpha^2-\delta j_\alpha
+ \ge -\frac{\delta^2}{4\epsilon}
+ \ge -\frac{9\epsilon}{4}(1+|L|+L^2)^2
+ \ge -\frac{81\epsilon}{4}(1+L^4).
+\]
+Thus deducting \(800\epsilon(1+L^4)\) covers the combined loss, at most
+\((60+81/2)\epsilon(1+L^4)\). With hats denoting these rounded data,
+minimizing each control separately leaves
+\[
+ \widehat F(L)-\sum_{\alpha=E,O}
+ \frac{\widehat J_\alpha(L)^2}{4P_\alpha}+\widehat t|L|
+ = A L^4+B_3L^3+C_2L^2+D_1L+E_0+\widehat t|L|.
+\]
+All further operations are exact. The squares are taken after forming
+controls, so they require no assumption about degree preservation.
+
+\paragraph{A sufficient quartic test.}
+If \(\widehat t=0\), test the ordinary quartic on \(\mathbb R\).
+Otherwise put \(L=\pm x\), \(x\ge0\), and test both coefficient lists
+\((A,\pm B_3,C_2,\widehat t\pm D_1,E_0)\).
+Write the resulting polynomial as \(P=Ax^4+bx^3+cx^2+dx+e_0\).
+Require \(A>0\) and \(e_0\ge0\). On a ray only, replace \(b,d\) by
+their minima with zero for the following quick test. Subtracting
+\(A(x^2+bx/(2A))^2\) leaves a nonnegative quadratic if
+\(v=4Ac-b^2\ge0\) and \(ve_0\ge Ad^2\).
+Otherwise use the original coefficients in the Sturm chain beginning
+with \(P,P'\) and continuing by negative remainders. Require degrees
+\(4,3,2,1,0\) and equal sign variations at the two ends, ignoring zeros.
+On a ray also require \(e_0>0\) at zero. This excludes roots throughout
+the open interval. A box passes only if all controls pass, by positivity
+of the Bernstein weights in the interior and continuity. An unresolved
+box must be subdivided with both children certified or the test fails.
+
+\subsection{Two certificates with the extra spectral row}
+
+Take \appfile{middle/E_6500_6770_6003_6006.json}. The bounds are
+\(.6003\le a\le.6006\), \(.65\le w\le.677\), \(m\le.30\).
+For \(\theta=(a-.6003)/.0003\) the multipliers are
+\(10^{-9}((1-\theta)\,\mathrm{left}+\theta\,\mathrm{right})\).
+The two length-215 vectors include the following raw entries, indexed from zero.
+\[
+\begin{array}{crrr}
+ i&\mathrm{left}&\mathrm{right}&\text{role}\\ \hline
+23&24873238615&24986874245& |L|\\
+32&677257518&676329670&\text{derivative}\\
+35&3186356173&3191722060& L^4\\
+74&4274598667&4245102011&\text{spectral slack}\\
+75&573&1440&\text{cut at } .250
+\end{array}
+\]
+At each end \(0<\lambda_{35}/\lambda_{23}<.129<.19<\gamma\).
+Row 74 adds \(-.323\lambda_{74}\) at level one,
+\(.677\lambda_{74}\) at other odd levels and \(.477\lambda_{74}\)
+at even levels.
+Use the full vectors for the calculation of Section~\ref{sec:6}. With \(D_0=22\) the
+Bernstein degree is \(49\), giving \(22\cdot50=1100\) matrices.
+The common shift is \(\sigma=.0000082404334971\). For example, at
+degree one and the left endpoint, after the diagonal change of variables
+\(P_d=dW P'_d,\ R_d=(d+1)W R'_d\), the shifted majorant minus the form
+has positive middle diagonal entry and only one off-diagonal pair,
+\(-.030907956361\) in positions \((1,3),(3,1)\).
+Indeed \(n_0=103\), and the off-diagonal entry is
+\(-W(\lambda_{104}+\lambda_{105})\) since \(P_1=0\) and \(\alpha_1=0\).
+The outer diagonal entries
+exceed \(.00031161,3.1492\), giving a minor greater than \(.000026\).
+
+Here \(U_0=0\). At \(K=83\) the shifts are
+\(\tau=0\) and \(\zeta=.0134356211739105\).
+The largest absolute endpoint multiplier is \(261.907836282\).
+The omitted terms cost at most
+\(40(261.907836282)85^2(.6006)^{83}<3.18\cdot10^{-11}\).
+Including the tail reserve gives
+\[
+\begin{aligned}
+ (3-l)\sigma&=.000019365018718185,\\
+ (1-l)\zeta+10^{-10}&=.004702467510868675,\\
+ U_{\rm spec}&=10^{-12}\lceil10^{12}(.004721832529586860)\rceil
+              =.004721832530,\\
+ T_{\rm sp}&=U_{\rm spec}+.0001=.004821832530 .
+\end{aligned}
+\]
+
+For the spatial test alone delete entry 74 from both vectors. Only the first 102 entries of the shortened vector are spatial rows. The 28
+hinges now occupy positions 74--101 as in type D. Consider the leaf
+\(e=-1,\ -1\le u,v\le-1/2\) at control \((0,0,0)\), hence
+\(a=.6003,\ u=v=-1\). The gradient cost is zero. In actual units,
+\[
+\begin{aligned}
+ \widehat F&=2.7517419594117 L^4+72.4801170345382 L^2
+              +144.6111503915014,\\
+ \widehat J_E&=254.559780678-19.241597554 L^2,\qquad
+ \widehat J_O=159.421252706 L,\\
+ P_E&=131.8639377819999,\qquad P_O=128.7279890009999 .
+\end{aligned}
+\]
+After minimization the coefficients of \(L^4,L^2,1\) exceed
+\(2.0498\), \(41.6945\) and \(21.7559\), respectively. The only other term
+is \(24.873238615|L|\). The full check ends with \(1932\) leaves,
+maximum depth six and no subdivision in \(a\). Taking expectations at
+stationarity gives \(D\ge T_{\rm sp}-U_{\rm spec}=.0001\).
+
+This example lies inside a type D box. The interior of
+\appfile{middle/E_6500_6770_6575_6650.json} meets no other middle
+box. Here \(D_0=29\) and Bernstein degree \(63\) give \(1856\)
+matrices. The cutoff is \(K=110\)
+and both tail shifts vanish. The tangent cost is zero.
+The finite cost \(.013827718245413705\)
+plus the reserve \(10^{-10}\) gives \(U_{\rm spec}=.013827718346\)
+after rounding. The threshold \(.013927718346\) passes on \(2021\)
+leaves of maximum depth nine, again without subdividing \(a\).
+
+\section{Gradients and stationary points at high correlations}\label{sec:8}
+
+\begin{proposition}
+If $m\le .30$, $.52\le w\le .677$ and $.85\le a_*\le .945$, then
+$D'(a_*)=0$ implies $D(a_*)>.01$.
+\end{proposition}
+
+We prove this in two steps. At finitely many correlations $a_i$
+we use the centered derivative row $\mathrm{St}$ of \appfile{flip/Interface.md}.
+By Section~\ref{sec:4}, its mean is $-2a_i(1-a_i^2)D'(a_i)/9$.
+Thus the spatial lower bound, after subtracting the spectral upper bound,
+gives
+\[
+ D(a_i)-\kappa_iD'(a_i)\ge b_i,\qquad
+ \kappa_i=\frac{2a_i(1-a_i^2)}9\,p_{\mathrm{St},i}>0 .
+\]
+This holds throughout one of the weight intervals $[.52,.61]$ and
+$[.61,.677]$, with no stationarity assumption at $a_i$. Here $p_{\mathrm{St},i}$ is the multiplier of that row.
+We then combine two such inequalities for the same $g$ at consecutive
+centers. The choice of weights will eliminate $D''(a_*)$.
+
+\subsection{A directional gradient bound}
+
+Fix a center $a$ and an input $x$. Write $\mathbb E_x$ for conditional
+expectation given $X=x$. The independent variables
+$\xi_i=(Y_i-ax_i)/\sqrt s$ have mean zero and variance one. Conditioning
+on the other coordinates and using the two possible values of $Y_i$ gives
+\[
+ \mathbb E_x[g(Y)\xi_i]=\frac{\sqrt s}a x_i D_i h(x),\quad
+ \mathbb E_x\xi_i^3=-\frac{2ax_i}{\sqrt s},\quad
+ \mathbb E_x\xi_i^4=\frac4s-3 .
+\]
+Choose $d_i=\pm c_i/\sqrt w$ so that each
+$d_i\mathbb E_x[g(Y)\xi_i]\ge0$. For $Z=\sum_i d_i\xi_i$ we have
+$\mathbb E_x Z=0$, $\mathbb E_x Z^2=1$ and
+\[
+\begin{aligned}
+ |\mathbb E_x Z^3|&\le\frac{2a}{\sqrt s}\sum_i |d_i|^3
+             \le\frac{2am}{\sqrt{sw}},\\
+ \mathbb E_x Z^4&=3+(4/s-6)\sum_i d_i^4
+             \le 3+(4/s-6)_+m^2/w .
+\end{aligned}
+\]
+The absolute values in the first line allow the signs to vary with $x$.
+Use $m\le .30$ and the lower endpoint $w_l$ of the weight interval to
+obtain uniform upper bounds $K_3,K_4$ for these two moments.
+
+Let $I$ indicate the less likely sign of $g(Y)$, choosing either in a tie,
+and put $\beta=\mathbb E_x I=(1-|h(x)|)/2$. Reversing all $d_i$ if needed,
+we may assume $\zeta=\mathbb E_x IZ\ge0$. Then
+\[
+ \frac{\sum_i |c_i D_i h(x)|}{a\sqrt{w/s}}
+       =|\mathbb E_x[g(Y)Z]|=2\zeta .
+\]
+For $\lambda\ge0$ and $v>0$, use $\mathbb E_x I(Z-v)^2\ge0$ and apply
+Cauchy--Schwarz to the covariance of $I$ and $Z^2+\lambda Z$. This gives
+\[
+ (2v+\lambda)\zeta
+ \le \beta v^2+\mathbb E_x I(Z^2+\lambda Z)
+ \le \beta(1+v^2)+\sqrt{\sigma\beta(1-\beta)},\quad
+ \sigma=K_4-1+\lambda^2+2\lambda K_3 .
+\]
+For $r_0>0$ and $0\le u\le1/2$, twice the square root is at most
+$\sigma/r_0+r_0[u^2+(1-2u)\beta]$ by the arithmetic--geometric mean
+inequality and the tangent bound on $\beta(1-\beta)$. The resulting
+bound on $2\zeta$ is increasing and affine in $\beta$, so either
+$(1\pm h)/2$ can replace $\beta$.
+
+Taking $\lambda=0$ gives the fourth-moment lines of
+\appfile{span9/Four.md}. The first six centers of branch S below also
+use the third moment as in \appfile{flipplus/AdjFour.md}. In the rows
+$\mathrm{N},\mathrm{W},\mathrm{grad},\mathrm{mix}$ we can thus bound the
+normalized gradient by the minimum of these lines, $1$ and $B(x)$ from
+Section~\ref{sec:4}. This only changes the terms linear in the gradient.
+
+\subsection{A bound over a weight interval}
+
+Add an independent coordinate on which $g$ does not depend and use it as
+the distinguished bit in the four-point calculation of
+\appfile{flip/Interface.md}. Its coefficient is zero. Both slices equal
+$g$, the full first projection $L$ remains on the other coordinates, and
+$w$, $h$ and $D$ are unchanged. The field \texttt{m}, scaled back from thousandths, specifies the bound
+$.30$ on the original coefficients. Up to exchanging $x$ and $-x$ there
+are three label pairs, $++,+-,--$. The two posteriors at each input
+coincide across the added bit. The four-point spatial objective adds
+$\tfrac92(h(x)+h(-x))/2$ to the paired deficit. This term has mean zero
+by balance.
+
+Here is the interpolation used in \appfile{span9/Span.md}. Fix a table,
+its multipliers $p$ and its band $[w_l,w_h]$. Set
+\[
+ y=\sqrt w,\qquad \Delta y=\sqrt{w_h}-\sqrt{w_l},\qquad
+ t=(y-\sqrt{w_l})/\Delta y,\qquad L_0=3w_l-2(.30)^2 .
+\]
+Hold the label pair, posteriors, first projection, derivatives and gradient
+lengths fixed \emph{before} eliminating any variables. The relaxed domain
+is common to both endpoints. In particular, the first projection and the
+two derivative variables range over all reals. We can take the minimum
+over the gradient lines used at either endpoint, since each line is valid
+throughout the band and the linear gradient coefficient is nonpositive.
+Thus different choices of lines in the two spatial checks are admissible.
+
+With the row names of the table, put
+\[
+\begin{aligned}
+ H&=\sum_{\tau=.2,.4}\tau^2 p_{\mathrm{hg}(\tau)},\qquad
+ E=9HL_0-3p_{\mathrm{T4}},\\
+ C&=p_{\mathrm{Z2}}+p_{\mathrm{Zu}}+a p_{\mathrm{ZA}}
+       +p_{\mathrm{m10}}+a p_{\mathrm{m11}}+a^2p_{\mathrm{m13}} .
+\end{aligned}
+\]
+Here the letter \texttt{Z} in a row name denotes $L$. The linear gradient
+factor $ay/\sqrt s$ is affine in $y$. Collecting the other terms leaves,
+up to an affine function,
+\[
+ B_0(y)=-Cy^2+Ey^4-6Hy^6,\qquad
+ B_0''(y)/2=-C+6Ew-90Hw^2 .
+\]
+Take $M$ to be the maximum of zero and this last quadratic on the band.
+By concavity of $B_0(y)-My^2$, the spatial lower bound is the chord
+between the two verified thresholds $T_l,T_h$ minus
+$M(\Delta y)^2t(1-t)$. This argument applies to each fixed spatial point
+even when the two endpoint minima occur at different points.
+
+Each $\mathrm{hg}(\tau)$ row has spectral upper bound $\mu_3$. Indeed,
+at $3w-2(.30)^2$ its mean is at most
+$-2\tau\langle g_3,L^3\rangle-\tau^2\|(L^3)_3\|_2^2\le\mu_3$
+by $\sum c_i^6\le (.30)^2\sum c_i^4$ and completion of the square.
+Freezing $L_0$ in the two $\mathrm{hg}$ rows changes their combined mean
+from the value at $3w-2(.30)^2$ by
+$6H(L_0-3w+2(.30)^2)\sum_i c_i^4$. This follows by substituting
+$\mathbb E L^4=3w^2-2\sum_i c_i^4$. The upper bound on this change,
+$R(L_0-3w+2(.30)^2)_+$, with $R=6H(.30)^2 w_h$, vanishes here.
+The program retains the general curvature allowance $3R(\Delta y)^2t(1-t)$
+from writing $w=(1-t)w_l+tw_h-(\Delta y)^2t(1-t)$.
+
+After the first level is removed, the spectral matrix has constant diagonal
+in $y$ and adjacent entries proportional to $y$, by
+$|\langle g_{j+1},Lg_j\rangle|\le y\sqrt{j+1}\|g_j\|_2\|g_{j+1}\|_2$.
+Thus each unit Rayleigh quotient is affine in $y$. Let $s_l,s_h$ be
+nonnegative upper bounds at the endpoints, including all degrees as in
+\appfile{orbitplus/Path.md}. Since the remaining mass is $1-w\le1-w_l$,
+the subtraction in Section~\ref{sec:4} gives the center bound
+\[
+ b_i=\min_{0\le t\le1}\big[(1-t)b'_l+tb'_h-Pt(1-t)\big],\qquad
+ b'_j=T_j-(1-w_l)s_j\quad(j=l,h).
+\]
+Here $P$ is a rational upper bound on $(M+3R)(\Delta y)^2$.
+Specifically the checkers use
+\[
+ P=(M+3R)(w_l+w_h-2/v),\qquad
+ v=10^{-20}\bigl(1+\lfloor 10^{20}/\sqrt{w_lw_h}\rfloor\bigr).
+\]
+Since $v\ge1/\sqrt{w_lw_h}$, rounding in this direction enlarges the allowance.
+Evaluate the quadratic at the endpoints and at its vertex if interior.
+
+\subsection{Cancellation between consecutive centers}
+
+Let $l<u$ be consecutive centers in one band. Write
+$d=u-l$, $k=\kappa_l$, $q=\kappa_u$. The tables satisfy $k>0$ and
+$q\ge d$. For a stationary point $a_*\in[l,u]$ put $x=a_*-l$,
+$z=u-a_*$ and
+\[
+ A=\frac{z(q-z/2)}d,\qquad B=\frac{x(k+x/2)}d .
+\]
+Both weights are nonnegative and $A+B>0$, including at the endpoints.
+Taylor expansion at $a_*$ with signed displacement $v$ gives
+\[
+\begin{aligned}
+ D(a_*+v)-cD'(a_*+v)
+ &=D(a_*)+(v^2/2-cv)D''(a_*)\\
+ &\quad+\int_0^v\big((v-t)^2/2-c(v-t)\big)D'''(a_*+t)\,dt .
+\end{aligned}
+\]
+At $(v,c)=(-x,k),(z,q)$ the quadratic coefficients are $dB,-dA$.
+For any nonnegative piecewise constant $M_3$ with $D'''\ge-M_3$,
+the respective remainders are bounded above by
+\[
+\begin{aligned}
+ E_l(x)&=\int_l^{a_*}\big((t-l)^2/2+k(t-l)\big)M_3(t)\,dt,\\
+ E_u(x)&=\int_{a_*}^u\big(q(u-t)-(u-t)^2/2\big)M_3(t)\,dt .
+\end{aligned}
+\]
+Indeed, the left integral in Taylor's formula runs backwards, and the
+right kernel is nonpositive since $q\ge d$. Multiplying by $A,B$ cancels
+$D''(a_*)$ without any assumption on its sign. We obtain
+\[
+ (A+B)(D(a_*)-.01)
+ \ \ge\ A(b_l-.01-E_l(x))+B(b_u-.01-E_u(x)).
+\]
+
+To specify $M_3$, let $\nu$ be the right endpoint of a panel. Take
+$U_1,G_1$ to bound $\mathbb E(h')^2$ and
+$\mathbb E\sum_j(D_j h')^2$. By Parseval we can use the maxima over
+$w=w_l,w_h$ of
+\[
+ w+(1-w)\max_{j\ge2}j^b\nu^{2j-2},\qquad b=2,3,
+\]
+respectively. Similarly let $Y_b$ be the maximum over $j\ge b$ of
+$j(j-1)\cdots(j-b+1)\nu^{j-b}$ for $b=2,3$, so
+$\|h^{(b)}\|_2\le Y_b\sqrt{1-w_l}$. The ratios of consecutive terms
+decrease, making all these maxima finite checks.
+
+Write $V=1+h$ and let $D_0$ denote the first term in $D$. Differentiating
+three times gives
+\[
+ D'''=D_0'''-252\mathbb E V^6(h')^3-108\mathbb E V^7h'h''
+            -\tfrac92\mathbb E (V^8-128)h''' ,
+\]
+where $\mathbb E h'''=0$. The last two terms together have absolute
+value at most
+$F=13824Y_2\sqrt{U_1(1-w_l)}+576Y_3\sqrt{1-w_l}$.
+The edge estimate in \appfile{span9/ODE.md} gives
+$\mathbb E|h'|^3\le2\sqrt{U_1G_1/(1-\nu^2)}$ by testing
+$a h'=\sum_jD_jh$ against $h'|h'|$. Thus the absolute bound is
+\[
+ |D'''|\le D_0'''(\nu)+32256\sqrt{U_1G_1/(1-\nu^2)}+F .
+\]
+For a one-sided bound, drop $D_0'''\ge0$ and test the same identity
+against $V^6(h'_+)^2$, where $h'_+=\max(h',0)$. The weighted edge
+estimate in \appfile{span9/HighL.md} gives
+\[
+ \mathbb E V^6(h')^3\le
+ J=\frac{12\nu C_5 U_1}{1-\nu^2}
+       +2C_6\sqrt{U_1G_1/(1-\nu^2)},\qquad
+ C_i=\max_{|z|\le1}(1+z)^i(1-z^2)^{(7-i)/2}
+\]
+for $i=5,6$. Hence $D'''\ge-252J-F$.
+
+Branches S and K take one panel per pair and use the absolute bound.
+Branches N and L divide each pair into 12 equal panels and take the
+smaller of the two bounds for $M_3$ there. Square roots in these bounds are rounded upward.
+On a constant panel one integrates by taking differences of
+$v^2(c/2\pm v/6)$ times the panel bound, where $v$ is distance from the
+relevant center. Use $c=k$ and the plus sign on the left, $c=q$ and
+the minus sign on the right. For $E_u$ the panels are traversed in reverse order.
+
+For the possible position $x$ the program uses 192 equal subintervals
+in N and L and 96 in S and K. On each $[\alpha,\beta]$ use
+$E_l(\beta)$ and $E_u(\alpha)$, since both displayed kernels are
+nonnegative. As $A'(x)=(z-q)/d\le0$ and $B'(x)=(k+x)/d>0$, multiply
+each resulting bracket by both endpoint values of its weight and take
+the smaller product. This works even for negative brackets. The table
+gives lower bounds, rounded down, for the minimum sum of these two
+products \emph{before} division by $A+B$.
+
+\begin{center}\small
+\begin{tabular}{@{}cccrcc@{}}
+\toprule
+Branch & $w$ & Centers & Pairs & Minimizing pair & Weighted surplus\\
+\midrule
+N & $[.52,.61]$  & $.850$--$.880$ &  6 & $[.875,.880]$ & $.00121557$ \\
+L & $[.52,.61]$  & $.880$--$.943$ & 14 & $[.890,.895]$ & $.00008004$ \\
+S & $[.61,.677]$ & $.850$--$.880$ &  6 & $[.850,.855]$ & $.00042041$ \\
+K & $[.61,.677]$ & $.880$--$.943$ &  7 & $[.880,.890]$ & $.00381122$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The input thresholds for N, L, S and K appear in
+\appfile{low/m10/NT.py}, \appfile{span9/LT.py},
+\appfile{flipplus/S85.json} and \appfile{span9/KT.py}, respectively.
+The center calculations are described in \appfile{low/m10/N.md},
+\appfile{span9/HighL.md}, \appfile{flipplus/S85.md} and
+\appfile{span9/HighK.md}, respectively. Each band shares its $.880$
+center across the two branches, giving 35 distinct tables and 70 spatial
+endpoint checks in all (\appfile{span9/KLSN.md}). No interpolation across $w=.61$ is required.
+Positivity of every surplus proves the proposition up to $.943$.
+
+\subsection{The last interval}
+
+At $c=.943$ the L table gives $b_c>1.8827$ and
+$0<\kappa_c<.012023$. The K table gives $b_c>3.6298$ and
+$0<\kappa_c<.012374$. Thus both have $b_c>1.88$ and
+$0<\kappa_c<.0124$. A direct upper bound on $D''$ suffices from here
+to $.945$. As above let $V=1+h$. On $[0,2]$ the polynomial $V^8-128V+84$
+equals $84$ at both ends and has minimum $84-112\cdot16^{1/7}>-84$.
+Since $\mathbb E h''=0$ and
+$\mathbb E hh''=\sum_{j\ge2}j(j-1)a^{2j-2}\mu_j\ge0$, we have
+$\mathbb E V^8h''\ge-84\|h''\|_2$. Hence
+\[
+\begin{aligned}
+ D''&=18[(1+a)^7+(1-a)^7]-36\mathbb E V^7(h')^2
+             -\tfrac92\mathbb E V^8h''\\
+ &\le18\cdot128+378\|h''\|_2 .
+\end{aligned}
+\]
+The envelope $j(j-1)(.945)^{j-2}$ for the multipliers of $h''$
+peaks at $j=36$, by the successive ratio $.945(j+1)/(j-1)$.
+Since $1-w\le .48$, we get
+$\|h''\|_2\le\sqrt{.48}\,36\cdot35(.945)^{34}<129$ and $D''<52000$.
+
+For $D'(a_*)=0$ and $c\le a_*\le .945$, integration by parts gives
+\[
+ D(c)-\kappa_cD'(c)-D(a_*)
+     =\int_c^{a_*}(t-c+\kappa_c)D''(t)\,dt .
+\]
+The kernel is nonnegative. Consequently
+\[
+ D(a_*)>1.88-52000(.002^2/2+.0124\cdot .002)=.4864 .
+\]
+This completes the stationary estimate on the final interval. The appendices use a separate differential
+inequality on this last interval. The present argument proves the
+required $.01$ bound without recovering their stronger numerical estimates.
+
+\section{Intermediate real powers and equality}\label{sec:9}
+
+The two endpoint estimates must be compared in the original units of \(\Delta_b\). We first record the second-order lower bound, then give a quantitative interpolation argument that preserves the smaller of the two deficits.
+
+\subsection{The second moment}
+
+Since \(g_0=0\), \(h=T_ag\) has mean zero. Orthogonality and \(\sum_d\mu_d=1\) give
+\[
+ 4\Delta_2=r-\mathbb E h^2
+   =\sum_{d\ge2}(r-r^d)\mu_d\ge rs(1-w).
+\]
+When \(m\le .72\), Section~\ref{sec:3} gives \(w\le .75\), so \(1-w\ge1/4\ge\delta/2\).
+Otherwise orient a maximizing coordinate and write \(g=A+X_1 B\) with \(A,B\) independent of \(X_1\). Then \(\mathbb E B=m\) and \(A^2=1-|B|\) pointwise. The coefficients \(c_i\) for \(i>1\) are those of the first-level projection of \(A\). Consequently
+\[
+ w\le m^2+\mathbb E A^2\le m^2+1-m,\qquad
+ 1-w\ge m(1-m)=2m\delta .
+\]
+In both cases
+\begin{equation}\label{eq:second}
+ \Delta_2\ge\delta rs/8 .
+\end{equation}
+
+\subsection{A two-contact majorant}
+
+The next lemma is a quantitative form of the moment interpolation argument in \cite{yuFrac}. For this step the underlying distribution need not come from a noise operator.
+
+\begin{lemma}\label{lem:interp}
+Suppose \(0<p<q<1\), \(V\) has probability \(1/2\) at each of \(p,q\), and \(0\le U\le1\) with \(\mathbb E U=\mathbb E V\). Write \(d_t=\mathbb E V^t-\mathbb E U^t\). If \(d_2,d_9\ge0\), then
+\[
+ d_b\ge\min\{d_2,d_9\}\qquad(2\le b\le9).
+\]
+\end{lemma}
+\begin{proof}
+It suffices to take \(2<b<9\). Match the values and first derivatives of \(z^b\) at \(p,q\) with
+\[
+ P(z)=A+Cz+Bz^2+Fz^9.
+\]
+The four linear conditions are independent. Indeed, a homogeneous solution has a double zero at each node. Its first derivative then vanishes at the nodes and at a point between them. Its second derivative has two distinct positive zeros, although it is affine in \(z^7\). Thus \(B=F=0\) in the homogeneous system, and the remaining affine function also vanishes.
+
+Set \(R(z)=P(z)-z^b\). The same Rolle argument gives two distinct zeros of \(R''\) in \((p,q)\). With \(x=z^7\),
+\[
+ R''(z)=2B+72Fx-b(b-1)x^{(b-2)/7}.
+\]
+The line \(2B+72Fx\) is the secant of a strictly increasing, strictly concave power through two positive arguments. Its slope and intercept are positive, the latter because the power vanishes at zero. Thus \(B,F>0\) and the successive signs of \(R''\) on the positive axis are \(+,-,+\).
+
+In particular \(R\) is convex outside \((p,q)\) and positive just inside the two nodes. Tangency gives \(R\ge0\) on \([0,p]\cup[q,1]\). A further zero in \((p,q)\), together with the two double zeros, would force at least three distinct zeros of \(R''\), which is impossible. This proves the pointwise majorization on \([0,1]\).
+
+Now \(A=R(0)\ge0\), and the supporting line at zero gives \(A+pC\le R(p)=0\). Therefore \(C\le0\) and \(A+C\le A+pC\le0\). Since \(P(1)\ge1\), we obtain \(B+F\ge1\). Taking expectations, using equality at \(p,q\) and cancellation of the affine part, gives
+\[
+ d_b\ge\mathbb E P(V)-\mathbb E P(U)
+      =B d_2+F d_9\ge\min\{d_2,d_9\}.
+\]
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+For \(0<a<1\), take \(V\) to have the posterior law of a signed coordinate and \(U=T_af\). Both means equal \(1/2\). Apply Lemma~\ref{lem:interp} to \eqref{eq:second} and the ninth-order estimate of Sections~\ref{sec:2}--\ref{sec:8}. This gives \eqref{eq:main}. If \(m<1\) the right side is positive. When \(m=1\), for some \(i,\sigma\) the sign \(g(X)\sigma X_i\) has expectation one, hence equals one everywhere. Conversely every signed coordinate attains the benchmark. For \(a=0\) the posterior is constant, and for \(a=1\) it is the input indicator up to reflection. This gives the endpoint equalities without using the interpolation lemma.
+\end{proof}
+
+\begin{corollary}\label{cor:bounded}
+If \(f:\Omega_n\to[0,1]\) is balanced and \(2\le b\le9\), then \(\mathbb E(T_\rho f)^b\le M_b(a)\). The inequality is strict for a non-indicator whenever \(a>0\).
+\end{corollary}
+\begin{proof}
+The polytope \(\{x\in[0,1]^{2^n}:\sum x_i=2^{n-1}\}\) has only indicator vertices. Indeed, entries strictly between zero and one can be perturbed in opposite directions if there are two of them. Exactly one fractional entry is impossible since the sum is an integer. Express \(f\) as a convex combination of balanced indicators and use convexity after the linear map \(T_\rho\). For \(\rho\ne0\) that map is invertible on the Walsh basis. A nontrivial combination of distinct indicators gives strict inequality by strict convexity of \(z^b\).
+\end{proof}
+
+\section{Reproducing the computation and testing the range}\label{sec:10}
+
+\subsection{The proof archive}
+
+The technical appendices, integer tables and checkers accompanying this article are part of the proof. File paths in sans serif type are relative to the \textsf{code} directory of the verification archive. The underlying data and main verification programs are those of the \href{https://github.com/bbbVbb/one-sided-noise-stability-q9/tree/a945619ab857dccbf180589d172e25b38698a25d}{fixed public revision} \texttt{a945619}. The accompanying \appfile{Errata.md} identifies corrections to the technical notes. The earlier notes in \appfile{Background81.md} are used only for their ninth-power formulas. The bound in this article does not depend on a surrogate objective at a nonintegral power.
+
+Use 64-bit Python 3.12 with NumPy installed, assertions enabled, and Node.js on the executable path. The following commands run from the \textsf{code} directory.
+\begin{quote}\small\ttfamily
+python -B reviews/Integrity.py\\
+python -B verify.py all 4
+\end{quote}
+The integer argument sets the number of workers. No optimization software or network access is needed. The main run must exit with status zero and end with \texttt{PASS ALL SEVEN STAGES}. Certificate multiplier indices start at zero. Unless otherwise specified, reported decimal bounds in the proof are rational bounds, not floating-point tests.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}llp{8.6cm}@{}}
+\toprule
+Stage & Computation & Role in the proof\\
+\midrule
+\texttt{base}&17 programs&First-level bounds, the two ends, the majority estimates and initial slice checks in Sections~\ref{sec:3} and~\ref{sec:5}.\\
+\texttt{ends}&40 tables&Stationary points on $[.28,.425]$ and $[.945,.99]$ in Section~\ref{sec:4}.\\
+\texttt{small}&67 tables&The branch $w\le .52$ in Section~\ref{sec:4}.\\
+\texttt{add}&5 programs&Slice estimates and the bound for the first absolute moment in Sections~\ref{sec:5} and~\ref{sec:7}.\\
+\texttt{slices}&218 boxes&Two mass ranges for $.30\le m\le .40$ in Section~\ref{sec:5}.\\
+\texttt{middle}&130 tables&The remaining region with $m\le .30$ up to $a=.85$ in Sections~\ref{sec:6} and~\ref{sec:7}.\\
+\texttt{high}&4 programs&The four branches in Section~\ref{sec:8}, including the endpoint spatial checks.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The three table stages account for \(18{,}218+113{,}332+252{,}495=384{,}045\) terminal spatial rectangles in the reference run. A rectangle represents a continuum of parameters. The proof also uses algebraic inequalities valid at all degrees beyond each spectral cutoff. Neither count imposes a bound on \(n\).
+
+\subsection{Arithmetic and verification boundaries}
+
+The optimization that produced the multipliers plays no role in acceptance. Most verification uses exact integer or rational arithmetic. For the fixed-width NumPy operations the range bounds are given in \appfile{nearjoint/NearJoint.md}, \appfile{nearjoint/Projection55.md}, \appfile{nearjoint/Adjacent40.md} and \appfile{reviews/BigInts.md}. A square-root estimate in the quartic tests selects an integer witness. The witness must then satisfy the integer inequalities.
+
+The high-correlation spatial tests use intervals with binary64 centers and outward error allowances. In particular, the expression \(10^{-15}(1+|x|)\) for an input radius is itself evaluated in floating point. For the normal inputs here, with \(u=2^{-53}\), the computed radius is at least
+\[
+ (1-u)^3\,10^{-15}(1+|x|) > .999\cdot10^{-15}(1+|x|).
+\]
+This accounts for conversion of the constant, addition and multiplication. The bound concerns the initial radius. Propagated radii, subnormal terms, and the one-sided endpoint bounds require the separate estimates of \appfile{reviews/Binary.md}. The alternative check \appfile{reviews/Dyadic.py} uses outward dyadic intervals of mesh \(2^{-80}\). It shares spatial formulas with the principal implementation. A separate arithmetic backend can test enclosure and rounding while leaving a shared mathematical error undetected.
+
+The following checks separately examine domain coverage, the finite spectral controls and tail estimates, and the high-correlation spatial endpoints.
+\begin{quote}\small\ttfamily
+python -B reviews/CheckCoverage.py\\
+python -B reviews/MidAll.py 4\\
+python -B reviews/Dyadic.py 4
+\end{quote}
+Each check assumes its stated analytic reductions. A successful replay confirms the finite computations for those inputs. It does not mechanically derive the analytic reductions from axioms. The present proof has not been fully formalized in a proof assistant.
+
+\paragraph{Reproduction record.}
+The archived reference environment is Python 3.12.14, NumPy 2.3.5 and Node.js 24.22.3. A second run used Python 3.12.0, NumPy 2.4.6 and Node.js 22.17.0 on a Core i7-12700H with nine workers. The seven stages completed in 712 seconds. All 278 output lines matched the reference log, including multiplicity, after allowing for worker order. Sampling the sum of the resident sizes of the driver and its descendants every two seconds gave a maximum of about 514 MiB. This measurement can include shared pages more than once and can miss shorter peaks.
+
+For a separate check of the 67 tables in the \texttt{small} stage, run \texttt{python -B alternate.py} from the parent of the \textsf{code} directory. This route reconstructs the Bernstein controls for the additional terms by exact interpolation at nine nodes. It reuses parts of the spatial machinery. The resulting 160,088 terminal rectangles come from a different subdivision and should not be added to the main count.
+
+\paragraph{Inspecting the examples.}
+The \textsf{examples} directory alongside \textsf{code} contains three short entry points. Run these from the parent directory.
+\begin{quote}\small\ttfamily
+python -B examples/two\_points.py\\
+python -B examples/worked\_cell.py\\
+python -B examples/bridges.py
+\end{quote}
+The first evaluates the two-point law of Section~\ref{sec:1} in rational arithmetic. The second prints the exact spectral charges and checks the spatial thresholds for both E tables in Section~\ref{sec:7}. The third recomputes the weighted surpluses of Section~\ref{sec:8} from the center thresholds. To recheck the spatial bounds in this last command, append \texttt{-{}-space}.
+\newpage
+\subsection{An upper bound beyond the theorem}
+
+Let \(b_*\) be the supremum of the real numbers \(t\ge2\) for which the unpenalized comparison holds universally at every order in \([2,t]\). Theorem~\ref{thm:main} and the following three-bit example give
+\[
+ 9\le b_* < 9.861349946653405 .
+\]
+Take the indicator that at least two of three signs are positive. At flip probability \(p=.2506497395\), the four posteriors, listed by increasing number of positive input signs, are
+\[
+ z_0=3p^2-2p^3,\qquad z_1=p^2+2p(1-p)^2,\qquad
+ 1-z_1,\qquad 1-z_0 .
+\]
+Their multiplicities are \(1,3,3,1\). At \(t=9.861349946653405\), the check in \appfile{prior/lead/short.py} gives
+\[
+ \frac{z_0^t+3z_1^t+3(1-z_1)^t+(1-z_0)^t}{8}
+          -M_t(1-2p)>\frac{5}{10^{19}} .
+\]
+To bound \(x^t\) for \(0<x<1\), bracket \(t-9\) between consecutive multiples of \(2^{-96}\). For the lower bound use the larger exponent and round the initial base and each successive square root down on a \(10^{-36}\) mesh. Multiply the factors selected by the binary expansion by \(x^9\) using exact rational arithmetic. For the upper bound use the smaller exponent and round the base and square roots upward. The program uses integer square roots, so these directions can be verified by squaring. The strict inequality persists on a neighborhood of \(t\). This proves the strict upper bound and leaves the exact value of \(b_*\) undetermined.
+
+\begin{thebibliography}{9}
+\raggedright\small
+\bibitem{mo} E. Mossel and R. O'Donnell.
+\emph{Coin flipping from a cosmic source: On error correction of truly random bits}.
+Random Structures \& Algorithms (2005). \arxiv{math/0406504}.
+\bibitem{yuPhi} L. Yu. \emph{On the $\Phi$-stability and related conjectures}. \arxiv{2104.08740}. Conjecture~1 appears in \href{https://arxiv.org/html/2104.08740v1}{version 1} (2021). Theorem~2 refers to \href{https://arxiv.org/pdf/2104.08740v4}{version 4} (2023).
+\bibitem{yuLocal} L. Yu. \emph{Local optimality of dictator functions with applications to Courtade--Kumar and Li--M\'edard conjectures}. \arxiv{2410.10147v5}, 2026.
+\bibitem{yuFrac} L. Yu. \emph{Noise stability on the hypercube, order $7/8$}. \arxiv{2611.00868}, 2026. See also the two-contact comparison in his \href{https://lei-yu.github.io/NoiseStability_Half.pdf}{half-order manuscript}.
+\bibitem{chen} J. Chen, S. Watanabe and L. Yu. \emph{Symmetric noise stability on the hypercube, order $1/2$}. \arxiv{2612.13118}, 2026.
+\bibitem{jmw} A. Javanmard, V. Mirrokni and D. P. Woodruff. \emph{A proof of the symmetric $q$-stability conjecture for Boolean functions on $[1/2,9]$}. \arxiv{2612.11578}, 2026.
+\bibitem{cui7} F. Cui. \emph{One-sided Boolean noise stability through order seven}. Preprint, 2026. \href{https://doi.org/10.5281/zenodo.25201945}{doi:10.5281/zenodo.25201945}.
+\end{thebibliography}
+\label{lastpage}
+\end{document}
+
