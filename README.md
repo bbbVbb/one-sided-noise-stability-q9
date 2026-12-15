@@ -8,8 +8,6 @@
 
 The paper and verification archive form a single proof. Start with the PDF and the archive's top-level `README.md`. The archive contains the technical appendices, certificates, programs, and corrections to the earlier notes. For the revised checks, extract the archive and run the instructions there. The original proof notes and calculation tree below are preserved for comparison.
 
-Fangge Cui selected the project, directed the research and coordinated the AI agents. The agents developed the mathematical arguments, implemented the computational checks, carried out internal reviews, and drafted and revised the manuscript.
-
 For a balanced Boolean function on a finite uniform cube, how large can the ninth moment of its noisy conditional probability be? The comparison here bounds the moment of a **single output label**, with a quantitative gap for functions that differ from every signed coordinate.
 
 [Earlier proof notes](Paper.md) · [Global minimum and constants](orbitplus/Synthesis9.md) · [Verification log](logs/isolated.log) · [File digests](SHA256SUMS) · [Citation](CITATION.cff)
