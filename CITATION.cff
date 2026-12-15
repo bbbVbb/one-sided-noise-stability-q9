@@ -5,8 +5,8 @@ authors:
   - family-names: "Cui"
     given-names: "Fangge"
 repository-code: "https://github.com/bbbVbb/one-sided-noise-stability-q9"
-version: "1.1.0"
-date-released: "2026-12-15"
+version: "1.1.1"
+date-released: "2026-12-16"
 preferred-citation:
   type: unpublished
   title: "One-sided noise stability of balanced Boolean functions through order nine"
@@ -15,5 +15,5 @@ preferred-citation:
       given-names: "Fangge"
   year: 2026
   month: 12
-  notes: "Revised preprint and verification materials, version 1.1.0"
+  notes: "Revised preprint and verification materials, version 1.1.1"
   url: "https://github.com/bbbVbb/one-sided-noise-stability-q9/blob/main/manuscript/OrderNine.pdf"

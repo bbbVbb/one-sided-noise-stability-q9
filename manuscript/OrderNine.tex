@@ -1,6 +1,6 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
+
+
 \usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
 \usepackage{amsmath,amsthm,amssymb,booktabs,xcolor}
 \definecolor{ink}{HTML}{143645}
@@ -27,8 +27,8 @@
 \renewcommand\section{\@startsection{section}{1}{0pt}{-3.2ex plus -.5ex minus -.2ex}{1.3ex plus .2ex}{\color{ink}\large\bfseries}}
 \renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-2.6ex plus -.5ex minus -.2ex}{.95ex plus .2ex}{\color{ink}\normalsize\bfseries}}
 \renewcommand\paragraph{\@startsection{paragraph}{4}{0pt}{1.7ex plus .3ex minus .2ex}{-.75em}{\normalfont\normalsize\bfseries}}
-\def\ps@review{\def\@oddhead{\vbox{\hbox to \textwidth{\sffamily\fontsize{8.4}{10}\selectfont\color{muted}\bfseries FANGGE CUI\hfil\mdseries ONE-SIDED NOISE STABILITY THROUGH ORDER NINE}\vskip 4pt\color{hairline}\hrule height .5pt}}\let\@evenhead\@oddhead
-\def\@oddfoot{\vbox{\color{hairline}\hrule height .5pt\vskip 5pt\hbox to \textwidth{\sffamily\fontsize{8.4}{10}\selectfont\color{muted}REVISED MANUSCRIPT\enspace / \enspace 15 DECEMBER 2026\hfil\thepage\enspace / \enspace\pageref*{lastpage}}}}\let\@evenfoot\@oddfoot}
+\def\ps@review{\def\@oddhead{\vbox{\hbox to \textwidth{\sffamily\fontsize{8.4}{10}\selectfont\color{muted} FANGGE CUI\hfil\mdseries ONE-SIDED NOISE STABILITY THROUGH ORDER NINE}\vskip 4pt\color{hairline}\hrule height .5pt}}\let\@evenhead\@oddhead
+\def\@oddfoot{\vbox{\color{hairline}\hrule height .5pt\vskip 5pt\hbox to \textwidth{\sffamily\fontsize{8.4}{10}\selectfont\color{muted}PREPRINT v1.1.1\enspace / \enspace 16 DECEMBER 2026\hfil\thepage\enspace / \enspace\pageref*{lastpage}}}}\let\@evenfoot\@oddfoot}
 \makeatother
 \pagestyle{review}
 \begin{document}
@@ -37,7 +37,7 @@
 One-sided noise stability of balanced\\[2pt] Boolean functions through order nine\par}
 \vspace{12pt}
 {\large\bfseries Fangge Cui}\par
-{\small Independent Researcher \enspace $\cdot$ \enspace 15 December 2026}
+{\small Independent Researcher \enspace $\cdot$ \enspace 16 December 2026}
 \end{center}
 \vspace{4pt}
 \begin{quotation}
@@ -97,7 +97,7 @@ For the two values of \(Z\), the left side exceeds \(a(2-u-v)\) by \(5/128\). A 
 
 Mossel and O'Donnell \cite{mo} studied agreement under independent noise. Their first open problem restricts the admissible protocols to antisymmetric ones. Yu formulated separate one-sided and symmetric comparisons on the balanced cube \cite[Conjectures~1 and~2]{yuPhi}, later restated in \cite[Conjectures~1.3 and~1.4]{yuLocal}. We write \(b\) for the exponent to reserve \(q\) for the probability \(1-p\).
 
-Yu proved the one-sided bound on \([2,3]\) \cite[Theorem~2]{yuPhi}. The interval \((1,2)\) is treated in \cite{yuFrac}. On the symmetric side, see \cite{chen,jmw}. We use no symmetric extremal theorem. The comparison here concerns the high-order part of the one-sided conjecture. The proof develops the antipodal moment method of \cite{cui7}. Its ninth-order estimate uses no seventh- or eighth-order comparison as a hypothesis.
+Yu proved the one-sided bound on \([2,3]\) \cite[Theorem~2]{yuPhi}. The interval \((1,2)\) is treated in \cite{yuFrac}. On the symmetric side, see \cite{chen,jmw}. We use no symmetric extremal theorem. The comparison here concerns the high-order part of the one-sided conjecture. The proof develops the antipodal moment method of \cite{cui7}. Its ninth-order estimate uses no seventh- or eighth-order comparison as a hypothesis. Ky~\cite[Sec.~1.3]{Ky} quotes the one-sided comparison through order nine and reports an extension to $9.8$ from a companion manuscript. Our proof is independent of both results.
 
 \subsection{Notation and the proof strategy}
 
@@ -758,7 +758,14 @@ completing a square yields
  \le \|(k-l)_3\|_2^2+c^2(\alpha V+\beta).
 \]
 Thus the cost splits into a third-level square and an affine function of
-$V$. For $V\le v_*$ one can take $(C,\alpha,\beta)=(0,6v_*^2,0)$.
+$V$. The generic choice $(C,\alpha,\beta)=(0,6v_*^2,0)$ works for $V\le v_*$.
+Mode 0 in \appfile{nearjoint/verify40.py} actually uses $(2v_*,0,0)$
+with $v_*=.70-(1-2d_+)^2$. Indeed, putting $M_4=\mathbb E L_0^4$,
+\[
+ V_3:=\|(L_0^3)_3\|_2^2\le 3V(M_4-V^2)\le 2V M_4\le 2v_*M_4.
+\]
+The first step follows by substituting $R_6\le V R_4$ in the triple
+identity above and using $M_4=3V^2-2R_4$. The second uses $M_4\le 3V^2$.
 The sharper choices use $R_6\le\min(V,m^2)R_4$ and
 $\mathbb E L_0^4=3V^2-2R_4$. See \appfile{nearjoint/Adjacent40.md}
 and \appfile{dual/High30.md}, Sections 2--3.
@@ -1359,12 +1366,19 @@ The extrapolations at $0,1$ need satisfy no separate moment bounds.
 The same argument allows upper approximations to the inverse square roots
 and to $T$ in $A$, since both chord weights are nonnegative at $w$.
 
-More precisely, the computation uses upper bounds for the inverse square
-roots to precision $10^{-18}$, obtained by integer square roots.
+More precisely, for a positive rational argument $x$ of the square root
+(here a reciprocal), \appfile{spectrum/powerE.py} uses
+\[
+ H(x)=10^{-18}\bigl(1+\lfloor\sqrt{\lfloor10^{36}x\rfloor}\rfloor\bigr),
+ \qquad 0<H(x)-\sqrt x\le 10^{-18}.
+\]
+The inner floor preserves the integer part of the square root.
 In $T$ it uses a lower bound on $\pi$ and bounds $e^{-z}$ for $z\ge0$ by
 the reciprocal of $\sum_{j=0}^{56}z^j/j!$, rounded upwards. Write $\widetilde A$ for the
 resulting affine function and $A_i^+$ for $\widetilde A(i)$ rounded upwards
-to a multiple of $10^{-24}$. The required comparison is
+to a multiple of $10^{-24}$. This last mesh bounds only the final
+rounding increment, with the preceding upper estimates already included.
+The required comparison is
 \[
  \sum_{d\ge1}\mu_d A_{I_d}^+
  \ \ge\ \sum_{d\ge1}\mu_d\widetilde A(I_d)
@@ -1951,12 +1965,12 @@ The polytope \(\{x\in[0,1]^{2^n}:\sum x_i=2^{n-1}\}\) has only indicator vertice
 
 \subsection{The proof archive}
 
-The technical appendices, integer tables and checkers accompanying this article are part of the proof. File paths in sans serif type are relative to the \textsf{code} directory of the verification archive. The underlying data and main verification programs are those of the \href{https://github.com/bbbVbb/one-sided-noise-stability-q9/tree/a945619ab857dccbf180589d172e25b38698a25d}{fixed public revision} \texttt{a945619}. The accompanying \appfile{Errata.md} identifies corrections to the technical notes. The earlier notes in \appfile{Background81.md} are used only for their ninth-power formulas. The bound in this article does not depend on a surrogate objective at a nonintegral power.
+The technical appendices, integer tables and checkers accompanying this article are part of the proof. File paths in sans serif type are relative to the \textsf{code} directory of the verification archive, distributed here as \textsf{OrderNine-verification.zip} with the payload from manuscript revision \texttt{de4d81c}. The underlying data and main verification programs are those of the \href{https://github.com/bbbVbb/one-sided-noise-stability-q9/tree/a945619ab857dccbf180589d172e25b38698a25d}{fixed public revision} \texttt{a945619}. The accompanying \appfile{Errata.md} identifies corrections to the technical notes. The earlier notes in \appfile{Background81.md} are used only for their ninth-power formulas. The bound in this article does not depend on a surrogate objective at a nonintegral power.
 
 Use 64-bit Python 3.12 with NumPy installed, assertions enabled, and Node.js on the executable path. The following commands run from the \textsf{code} directory.
 \begin{quote}\small\ttfamily
 python -B reviews/Integrity.py\\
-python -B verify.py all 4
+python -B verify.py all 1
 \end{quote}
 The integer argument sets the number of workers. No optimization software or network access is needed. The main run must exit with status zero and end with \texttt{PASS ALL SEVEN STAGES}. Certificate multiplier indices start at zero. Unless otherwise specified, reported decimal bounds in the proof are rational bounds, not floating-point tests.
 
@@ -1987,13 +2001,13 @@ The high-correlation spatial tests use intervals with binary64 centers and outwa
 \[
  (1-u)^3\,10^{-15}(1+|x|) > .999\cdot10^{-15}(1+|x|).
 \]
-This accounts for conversion of the constant, addition and multiplication. The bound concerns the initial radius. Propagated radii, subnormal terms, and the one-sided endpoint bounds require the separate estimates of \appfile{reviews/Binary.md}. The alternative check \appfile{reviews/Dyadic.py} uses outward dyadic intervals of mesh \(2^{-80}\). It shares spatial formulas with the principal implementation. A separate arithmetic backend can test enclosure and rounding while leaving a shared mathematical error undetected.
+This accounts for conversion of the constant, addition and multiplication. The bound concerns the initial radius. Propagated radii, subnormal terms, and the one-sided endpoint bounds require the separate estimates of \appfile{reviews/Binary.md} together with the correction in \appfile{Errata.md}, under Binary64 radius (lines 18--62). The stronger input claim in \appfile{near9/StrictSpace.md} is false. The alternative check \appfile{reviews/Dyadic.py} uses outward dyadic intervals of mesh \(2^{-80}\). It shares spatial formulas with the principal implementation. A separate arithmetic backend can test enclosure and rounding while leaving a shared mathematical error undetected.
 
 The following checks separately examine domain coverage, the finite spectral controls and tail estimates, and the high-correlation spatial endpoints.
 \begin{quote}\small\ttfamily
 python -B reviews/CheckCoverage.py\\
-python -B reviews/MidAll.py 4\\
-python -B reviews/Dyadic.py 4
+python -B reviews/MidAll.py 1\\
+python -B reviews/Dyadic.py 1
 \end{quote}
 Each check assumes its stated analytic reductions. A successful replay confirms the finite computations for those inputs. It does not mechanically derive the analytic reductions from axioms. The present proof has not been fully formalized in a proof assistant.
 
@@ -2002,7 +2016,7 @@ The archived reference environment is Python 3.12.14, NumPy 2.3.5 and Node.js 24
 
 For a separate check of the 67 tables in the \texttt{small} stage, run \texttt{python -B alternate.py} from the parent of the \textsf{code} directory. This route reconstructs the Bernstein controls for the additional terms by exact interpolation at nine nodes. It reuses parts of the spatial machinery. The resulting 160,088 terminal rectangles come from a different subdivision and should not be added to the main count.
 
-\paragraph{Inspecting the examples.}
+\newpage\paragraph{Inspecting the examples.}
 The \textsf{examples} directory alongside \textsf{code} contains three short entry points. Run these from the parent directory.
 \begin{quote}\small\ttfamily
 python -B examples/two\_points.py\\
@@ -2010,7 +2024,7 @@ python -B examples/worked\_cell.py\\
 python -B examples/bridges.py
 \end{quote}
 The first evaluates the two-point law of Section~\ref{sec:1} in rational arithmetic. The second prints the exact spectral charges and checks the spatial thresholds for both E tables in Section~\ref{sec:7}. The third recomputes the weighted surpluses of Section~\ref{sec:8} from the center thresholds. To recheck the spatial bounds in this last command, append \texttt{-{}-space}.
-\newpage
+
 \subsection{An upper bound beyond the theorem}
 
 Let \(b_*\) be the supremum of the real numbers \(t\ge2\) for which the unpenalized comparison holds universally at every order in \([2,t]\). Theorem~\ref{thm:main} and the following three-bit example give
@@ -2030,7 +2044,7 @@ Their multiplicities are \(1,3,3,1\). At \(t=9.861349946653405\), the check in \
 To bound \(x^t\) for \(0<x<1\), bracket \(t-9\) between consecutive multiples of \(2^{-96}\). For the lower bound use the larger exponent and round the initial base and each successive square root down on a \(10^{-36}\) mesh. Multiply the factors selected by the binary expansion by \(x^9\) using exact rational arithmetic. For the upper bound use the smaller exponent and round the base and square roots upward. The program uses integer square roots, so these directions can be verified by squaring. The strict inequality persists on a neighborhood of \(t\). This proves the strict upper bound and leaves the exact value of \(b_*\) undetermined.
 
 \begin{thebibliography}{9}
-\raggedright\small
+\raggedright\footnotesize\setlength{\itemsep}{2pt}
 \bibitem{mo} E. Mossel and R. O'Donnell.
 \emph{Coin flipping from a cosmic source: On error correction of truly random bits}.
 Random Structures \& Algorithms (2005). \arxiv{math/0406504}.
@@ -2040,6 +2054,7 @@ Random Structures \& Algorithms (2005). \arxiv{math/0406504}.
 \bibitem{chen} J. Chen, S. Watanabe and L. Yu. \emph{Symmetric noise stability on the hypercube, order $1/2$}. \arxiv{2612.13118}, 2026.
 \bibitem{jmw} A. Javanmard, V. Mirrokni and D. P. Woodruff. \emph{A proof of the symmetric $q$-stability conjecture for Boolean functions on $[1/2,9]$}. \arxiv{2612.11578}, 2026.
 \bibitem{cui7} F. Cui. \emph{One-sided Boolean noise stability through order seven}. Preprint, 2026. \href{https://doi.org/10.5281/zenodo.25201945}{doi:10.5281/zenodo.25201945}.
+\bibitem{Ky} V. K. Ky. \emph{A proof of the asymmetric half-order noise stability conjecture on the Boolean cube}. \href{https://arxiv.org/abs/2612.22557v1}{arXiv:2612.22557v1}, 2026.
 \end{thebibliography}
 \label{lastpage}
 \end{document}

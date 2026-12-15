@@ -1,8 +1,8 @@
 # One-sided noise stability of balanced Boolean functions through order nine
 
-**Fangge Cui** · 15 December 2026
+**Fangge Cui** · 16 December 2026
 
-**Revised preprint · v1.1.0**
+**Revised preprint · v1.1.1**
 
 [Read the paper (PDF)](manuscript/OrderNine.pdf) · [Download the verification archive](https://raw.githubusercontent.com/bbbVbb/one-sided-noise-stability-q9/main/manuscript/OrderNine-verification.zip) · [LaTeX source](manuscript/OrderNine.tex) · [Checksums](manuscript/SHA256SUMS)
 
@@ -37,6 +37,10 @@ The [eighth-order notes](prior/Paper.md) and [order 8.1 notes](Background81.md) 
 
 ## Reproduce the checks
 
+For v1.1.1, follow the [verification instructions](manuscript/README.md) and see [the changes and scope of the replay](manuscript/CHANGES.md). The commands below apply to the earlier calculation tree preserved in this repository.
+
+### Earlier calculation tree
+
 Extract a source archive or clone the repository, preserving file bytes. From the repository root use 64-bit Python with NumPy installed and `node` on PATH. The reference environment is Windows, CPython 3.12.14, NumPy 2.3.5 and Node.js 24.22.3. Keep assertions enabled. No optimization solver, previous checkout or network connection is required for the verification.
 
 ~~~sh
@@ -57,6 +61,8 @@ python -B reviews/FourBits.py
 ~~~
 
 ## How the proof fits together
+
+The [revised manuscript](manuscript/OrderNine.pdf) and its [verification guide](manuscript/README.md) take precedence over the earlier notes linked below.
 
 Read [Sections 1–2](Paper.md) first. For a fixed function minimize $D=256\Delta_9$ on the entire intermediate interval. Its two endpoints have direct estimates. At every interior minimum, including one on a certificate boundary, the derivative vanishes. Thus a stationary estimate is used only where its hypothesis holds. Appendix notation varies. For example, $w$ denotes the first-level mass of $2f-1$, while $W$ in a slice calculation may denote its residual mass after removing the largest coordinate.
 
